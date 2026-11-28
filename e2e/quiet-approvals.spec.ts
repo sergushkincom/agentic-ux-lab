@@ -69,7 +69,9 @@ test("escape closes the open list and returns focus", async ({ page }) => {
   const reversible = page.locator("[data-drawer='reversible']");
   await expect(reversible).toHaveAttribute("data-open", "false");
   await expect.poll(() => drawerHeight(reversible)).toBe(0);
-  expect(await reversible.locator("> div").evaluate((el) => el.inert)).toBe(true);
+  expect(
+    await reversible.locator("> div").evaluate((el) => el.hasAttribute("inert")),
+  ).toBe(true);
 });
 
 test("the group list opens with a CSS transition", async ({ page }) => {
