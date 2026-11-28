@@ -42,6 +42,12 @@ export const experiments: Experiment[] = [
       "When someone leaves feedback on a running prototype, how does the next person land on exactly the moment it was about: the step, the open picker and the screen width, not just the page?",
   },
   {
+    slug: "quiet-approvals",
+    title: "Quiet approvals",
+    question:
+      "When many agent actions are waiting, how does a person approve by consequence, with the ones that do not fit pulled out?",
+  },
+  {
     slug: "knowledge-atlas",
     title: "Knowledge Atlas",
     question:

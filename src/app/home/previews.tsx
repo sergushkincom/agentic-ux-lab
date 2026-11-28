@@ -36,6 +36,12 @@ export function ExperimentPreview({ slug }: { slug: string }) {
           <TranslationTrust />
         </Stage>
       );
+    case "quiet-approvals":
+      return (
+        <Stage>
+          <QuietApprovals />
+        </Stage>
+      );
     case "knowledge-atlas":
       return (
         <Stage>
@@ -386,6 +392,64 @@ function TranslationTrust() {
       </text>
       <text x="140" y="342" fill="var(--fg)" fontSize="14">
         The parts will be late.
+      </text>
+    </Frame>
+  );
+}
+
+function QuietApprovals() {
+  const rows = [
+    { title: "Visible to others", meta: "8", y: 28 },
+    { title: "Costs money", meta: "$778", y: 120 },
+    { title: "Reversible", meta: "18", y: 212 },
+  ] as const;
+
+  return (
+    <Frame id="quiet-approvals">
+      {rows.map((row) => (
+        <g key={row.title}>
+          <rect
+            x="48"
+            y={row.y}
+            width="544"
+            height="84"
+            rx="16"
+            fill="var(--surface)"
+            stroke="var(--border)"
+          />
+          <text x="72" y={row.y + 34} fill="var(--fg)" fontSize="16" fontWeight="600">
+            {row.title}
+          </text>
+          <text x="568" y={row.y + 34} fill="var(--fg-muted)" fontSize="14" textAnchor="end">
+            {row.meta}
+          </text>
+          <rect x="72" y={row.y + 48} width="92" height="24" rx="12" fill="var(--fg)" />
+          <text
+            x="118"
+            y={row.y + 64}
+            fill="var(--bg)"
+            fontSize="12"
+            fontWeight="500"
+            textAnchor="middle"
+          >
+            Approve
+          </text>
+        </g>
+      ))}
+      <rect
+        x="48"
+        y="304"
+        width="544"
+        height="72"
+        rx="16"
+        fill="var(--surface)"
+        stroke="var(--accent)"
+      />
+      <text x="72" y="332" fill="var(--fg-muted)" fontSize="13" fontWeight="500">
+        Pulled out
+      </text>
+      <text x="72" y="356" fill="var(--fg)" fontSize="15" fontWeight="560">
+        Delete the week-12 packing list
       </text>
     </Frame>
   );
