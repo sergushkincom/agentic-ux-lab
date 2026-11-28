@@ -309,3 +309,37 @@ body {
     transform: none;
   }
 }
+
+/* Soft light behind the home grid. The mesh covers this still when it can run. */
+.home-page {
+  isolation: isolate;
+}
+
+.home-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-page > main {
+  position: relative;
+  z-index: 1;
+}
+
+.home-backdrop__still,
+.home-backdrop__shader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.home-backdrop__still {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 88% 70% at 8% 12%, var(--wash-a) 0%, transparent 68%),
+    radial-gradient(ellipse 72% 62% at 98% 4%, var(--wash-b) 0%, transparent 64%),
+    radial-gradient(ellipse 80% 68% at 72% 100%, var(--wash-c) 0%, transparent 66%);
+}
