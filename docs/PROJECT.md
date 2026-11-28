@@ -26,11 +26,11 @@ The Translation trust GIF is the note a sender would send. Show original puts th
 
 The index also links experiments that live in other repos: Workflow canvas (01), Knowledge Atlas, Keyword Tracker, and Permission rings. Those are not routes in this app.
 
-The home page is a grid of cards. Each card shows a drawn preview of that prototype and lifts slightly on hover. The lift is off when the system asks for reduced motion. A new experiment without a drawing yet still gets a plain plate. Each internal experiment has its own README: the question, the decisions, and a list of what was deliberately not built.
+The home page is a grid of cards. Each card shows a drawn preview of that prototype and lifts slightly on hover. The lift is off when the system asks for reduced motion. A new experiment without a drawing yet still gets a plain plate. Behind the grid, a slow Paper mesh washes the page with soft light and follows light or dark. Reduced motion, or a browser without WebGL, leaves a still gradient of the same colours. Each internal experiment has its own README: the question, the decisions, and a list of what was deliberately not built.
 
 ## Stack and checks
 
-Next.js · TypeScript · Tailwind CSS. Node 22, pinned in `.nvmrc`. Install with `npm ci`.
+Next.js · TypeScript · Tailwind CSS. The home wash is a Paper shader. Node 22, pinned in `.nvmrc`. Install with `npm ci`.
 
 ```bash
 npm run typecheck
@@ -52,6 +52,7 @@ Shipped and live:
 - Translation trust, with a live link in the experiments table and a README GIF beside the usage-widget GIF.
 - Registry-driven index and experiment shell. The index is a card grid with a preview of each experiment.
 - Home cards lift on hover, and stay still when reduced motion is on.
+- A soft light wash behind the home grid. It is still when motion is reduced or WebGL is missing.
 - Open Graph image for links to the site.
 - Unit tests for the usage-widget formatters and the translation-trust script, plus the Playwright smoke.
 

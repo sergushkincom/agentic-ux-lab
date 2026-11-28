@@ -14,6 +14,11 @@
   --card-rest: 0 1px 2px rgba(0, 0, 0, 0.04);
   --card-lift: 0 12px 28px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
 
+  /* Soft light behind the home grid. Near --bg so the lede stays readable. */
+  --wash-a: #f2f6fc;
+  --wash-b: #fbf7f0;
+  --wash-c: #f3f7f4;
+
   /* Site footer row; experiment shells subtract it from the viewport */
   --footer-h: 2rem;
 }
@@ -30,6 +35,10 @@
 
     --card-rest: 0 1px 2px rgba(0, 0, 0, 0.45);
     --card-lift: 0 16px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+
+    --wash-a: #1a2333;
+    --wash-b: #2a231c;
+    --wash-c: #17241f;
   }
 }
 
