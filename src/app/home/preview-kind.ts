@@ -6,6 +6,7 @@ export const DEDICATED_PREVIEWS = [
   "workflow-canvas",
   "usage-widget",
   "translation-trust",
+  "quiet-approvals",
   "knowledge-atlas",
   "keyword-tracker",
   "permission-rings",
