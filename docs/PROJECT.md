@@ -10,13 +10,14 @@ A person who lands on the repo and needs to see the interaction, not only read a
 
 ## What runs in this repo
 
-Three experiments are routes here. Usage widget and Translation trust are on the lab site and lead the README as a short GIF. State comments is a route here and has no README GIF yet.
+Four experiments are routes here. Usage widget and Translation trust are on the lab site and lead the README as a short GIF. State comments and Quiet approvals are routes here and have no README GIF yet.
 
 | Experiment | Question | Live | README |
 | --- | --- | --- | --- |
 | 02 · Usage widget | When you're spending a finite allowance, what number do you actually need to see? | [Live](https://agentic-ux-lab.vercel.app/experiments/usage-widget) | `docs/usage-widget.gif` |
 | Translation trust | When a system rewrites what you say, how do you know what it changed? | [Live](https://agentic-ux-lab.vercel.app/experiments/translation-trust) | `docs/translation-trust.gif` |
 | State comments | When someone leaves feedback on a running prototype, how does the next person land on exactly the moment it was about: the step, the open picker and the screen width, not just the page? | Route `/experiments/state-comments` | — |
+| Quiet approvals | When many agent actions are waiting, how does a person approve by consequence, with the ones that do not fit pulled out? | Route `/experiments/quiet-approvals` | — |
 
 Translation trust and State comments have no number. The source does not publish one.
 
@@ -57,6 +58,8 @@ Shipped and live:
 - Unit tests for the usage-widget formatters and the translation-trust script, plus the Playwright smoke.
 
 State comments is a route on this branch. It pins feedback to the step, the open picker, and the frame width. It is not on the lab site until this branch merges.
+
+Quiet approvals groups pending actions by consequence. One decision covers a group. Exceptions stay outside that decision.
 
 ## Out of scope
 
