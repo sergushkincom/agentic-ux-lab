@@ -62,8 +62,10 @@ for (const route of routes) {
     );
     if (experiment) {
       await expect(page.getByText(experiment.title).first()).toBeVisible();
+      await expect(page.locator(".home-backdrop")).toHaveCount(0);
     } else {
       await expect(page.getByRole("heading", { level: 1, name: "Agentic UX Lab" })).toBeVisible();
+      await expect(page.locator(".home-backdrop")).toBeVisible();
       await expect(page.locator(".specimen-card")).toHaveCount(experiments.length);
       for (const entry of experiments) {
         const card = page.locator(".specimen-card", { hasText: entry.title });

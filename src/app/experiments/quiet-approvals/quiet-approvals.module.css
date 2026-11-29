@@ -1,0 +1,25 @@
+/* The group list opens and closes. Reduced motion keeps it still. */
+
+.drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.motion {
+  transition: grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion {
+    transition: none;
+  }
+}
