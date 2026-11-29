@@ -13,8 +13,9 @@ than adding features outside it.
 Internal experiments in this repo: **02 · Usage widget** (`src/app/experiments/usage-widget/`),
 a macOS-style desktop widget for AI usage limits — read its README before changing behaviour
 or copy — **Translation trust** (`src/app/experiments/translation-trust/`), **State comments**
-(`src/app/experiments/state-comments/`), and **Quiet approvals**
-(`src/app/experiments/quiet-approvals/`). Translation trust, State comments, and Quiet approvals have no number
+(`src/app/experiments/state-comments/`), **Draft review**
+(`src/app/experiments/draft-review/`), and **Quiet approvals**
+(`src/app/experiments/quiet-approvals/`). Translation trust, State comments, Draft review, and Quiet approvals have no number
 because no source publishes one. The index also links external repos (01 workflow
 canvas, plus knowledge-atlas, keyword-tracker and permission-rings, which publish no number).
 
@@ -45,8 +46,8 @@ GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, `npm run typecheck`,
 `npm run build`, and `npm run test:smoke` on the Node version in `.nvmrc` (22)
 for pull requests and pushes to `main`.
 
-`npm test` uses Node's built-in test runner (`node:test`) for the usage-widget formatters
-and the pure simulation step. Also verify UI changes by running the dev server; right-click
+`npm test` uses Node's built-in test runner (`node:test`) for the usage-widget formatters,
+the pure simulation step, and the draft-review rules. Also verify UI changes by running the dev server; right-click
 the widget to switch size (small/medium/large) and scenario.
 
 Stack: Next.js 15 (App Router), React 19, TypeScript (strict), Tailwind CSS v4 via
