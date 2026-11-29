@@ -48,6 +48,12 @@ export const experiments: Experiment[] = [
       "When an assistant writes a draft for you, how do you review it in less time than writing it, change what matters, and still own the result?",
   },
   {
+    slug: "quiet-approvals",
+    title: "Quiet approvals",
+    question:
+      "When many agent actions are waiting, how does a person approve by consequence, with the ones that do not fit pulled out?",
+  },
+  {
     slug: "knowledge-atlas",
     title: "Knowledge Atlas",
     question:

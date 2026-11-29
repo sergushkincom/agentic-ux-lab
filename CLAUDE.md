@@ -13,9 +13,10 @@ than adding features outside it.
 Internal experiments in this repo: **02 · Usage widget** (`src/app/experiments/usage-widget/`),
 a macOS-style desktop widget for AI usage limits — read its README before changing behaviour
 or copy — **Translation trust** (`src/app/experiments/translation-trust/`), **State comments**
-(`src/app/experiments/state-comments/`), and **Draft review**
-(`src/app/experiments/draft-review/`). Translation trust, State comments and Draft review
-have no number because no source publishes one. The index also links external repos (01 workflow
+(`src/app/experiments/state-comments/`), **Draft review**
+(`src/app/experiments/draft-review/`), and **Quiet approvals**
+(`src/app/experiments/quiet-approvals/`). Translation trust, State comments, Draft review, and Quiet approvals have no number
+because no source publishes one. The index also links external repos (01 workflow
 canvas, plus knowledge-atlas, keyword-tracker and permission-rings, which publish no number).
 
 ## Working rules
