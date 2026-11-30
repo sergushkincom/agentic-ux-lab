@@ -54,6 +54,12 @@ export const experiments: Experiment[] = [
       "When many agent actions are waiting, how does a person approve by consequence, with the ones that do not fit pulled out?",
   },
   {
+    slug: "absence-coverage",
+    title: "Absence coverage",
+    question:
+      "When an assistant covers for you for a week, what was it allowed to do, who decided, and what do you read first on Monday morning?",
+  },
+  {
     slug: "knowledge-atlas",
     title: "Knowledge Atlas",
     question:
