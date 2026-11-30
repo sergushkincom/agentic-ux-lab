@@ -60,6 +60,12 @@ export const experiments: Experiment[] = [
       "When an assistant covers for you for a week, what was it allowed to do, who decided, and what do you read first on Monday morning?",
   },
   {
+    slug: "sourced-answers",
+    title: "Sourced answers",
+    question:
+      "When an assistant answers from your documents, how do you tell a sentence that rests on a source from a confident guess, without reading every source?",
+  },
+  {
     slug: "knowledge-atlas",
     title: "Knowledge Atlas",
     question:

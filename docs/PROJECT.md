@@ -10,7 +10,7 @@ A person who lands on the repo and needs to see the interaction, not only read a
 
 ## What runs in this repo
 
-Six experiments are routes here. Usage widget and Translation trust are on the lab site and lead the README as a short GIF. State comments, Draft review, Quiet approvals, and Absence coverage are routes here and have no README GIF yet.
+Seven experiments are routes here. Usage widget and Translation trust are on the lab site and lead the README as a short GIF. State comments, Draft review, Quiet approvals, Absence coverage, and Sourced answers are routes here and have no README GIF yet.
 
 | Experiment | Question | Live | README |
 | --- | --- | --- | --- |
@@ -20,8 +20,9 @@ Six experiments are routes here. Usage widget and Translation trust are on the l
 | Draft review | When an assistant writes a draft for you, how do you review it in less time than writing it, change what matters, and still own the result? | Route `/experiments/draft-review` | — |
 | Quiet approvals | When many agent actions are waiting, how does a person approve by consequence, with the ones that do not fit pulled out? | Route `/experiments/quiet-approvals` | — |
 | Absence coverage | When an assistant covers for you for a week, what was it allowed to do, who decided, and what do you read first on Monday morning? | Route `/experiments/absence-coverage` | — |
+| Sourced answers | When an assistant answers from your documents, how do you tell a sentence that rests on a source from a confident guess, without reading every source? | Route `/experiments/sourced-answers` | — |
 
-Translation trust, State comments, Draft review, Quiet approvals, and Absence coverage have no number. The source does not publish one.
+Translation trust, State comments, Draft review, Quiet approvals, Absence coverage, and Sourced answers have no number. The source does not publish one.
 
 The usage-widget GIF is the widget in use: effort goes from Medium to High, and the binding window flips from time left to time early. Right-click changes the size.
 
@@ -66,6 +67,8 @@ Draft review is a route on this branch. A scripted reply is reviewed by the deci
 Quiet approvals groups pending actions by consequence. One decision covers a group. Exceptions stay outside that decision.
 
 Absence coverage is a route on this branch. A plan set on Friday decides what the Monday report says about one scripted week. It is not on the lab site until this branch merges.
+
+Sourced answers is a route on this branch. Each sentence of a scripted answer says what it rests on: one passage, several passages put together, or nothing. It is not on the lab site until this branch merges.
 
 ## Out of scope
 
