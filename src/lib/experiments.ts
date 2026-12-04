@@ -66,6 +66,12 @@ export const experiments: Experiment[] = [
       "When an assistant answers from your documents, how do you tell a sentence that rests on a source from a confident guess, without reading every source?",
   },
   {
+    slug: "agent-hud",
+    title: "Agent HUD",
+    question:
+      "When several agents run at once, how do you see which one is waiting for you, and let it continue, without opening each one?",
+  },
+  {
     slug: "knowledge-atlas",
     title: "Knowledge Atlas",
     question:

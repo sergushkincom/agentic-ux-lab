@@ -42,6 +42,12 @@ export function ExperimentPreview({ slug }: { slug: string }) {
           <QuietApprovals />
         </Stage>
       );
+    case "agent-hud":
+      return (
+        <Stage>
+          <AgentHud />
+        </Stage>
+      );
     case "knowledge-atlas":
       return (
         <Stage>
@@ -451,6 +457,58 @@ function QuietApprovals() {
       <text x="72" y="356" fill="var(--fg)" fontSize="15" fontWeight="560">
         Delete the week-12 packing list
       </text>
+    </Frame>
+  );
+}
+
+const HUD_ROWS = [
+  { name: "Quill", meta: "Needs you · 11m", left: "73% left", wait: true },
+  { name: "Mote", meta: "Needs you · 6m", left: "41% left", wait: true },
+  { name: "Keel", meta: "Working · 18m", left: "62% left", wait: false },
+  { name: "Bramble", meta: "Working · 42m", left: "28% left", wait: false },
+] as const;
+
+function AgentHud() {
+  return (
+    <Frame id="agent-hud">
+      <defs>
+        <clipPath id="agent-hud-clip">
+          <rect x="36" y="28" width="568" height="344" rx="18" />
+        </clipPath>
+      </defs>
+      <rect x="36" y="28" width="568" height="344" rx="18" fill="var(--surface)" stroke="var(--border)" />
+      <g clipPath="url(#agent-hud-clip)">
+      {HUD_ROWS.map((row, index) => {
+        const y = 28 + index * 86;
+        return (
+          <g key={row.name}>
+            {index > 0 ? (
+              <line x1="36" x2="604" y1={y} y2={y} stroke="var(--border)" />
+            ) : null}
+            {row.wait ? <rect x="36" y={y} width="4" height="86" fill="var(--accent)" /> : null}
+            <circle cx="68" cy={y + 32} r="5" fill={row.wait ? "var(--accent)" : "var(--fg)"} />
+            <text x="86" y={y + 28} fill="var(--fg)" fontSize="16" fontWeight="600">
+              {row.name}
+            </text>
+            <text x="86" y={y + 50} fill="var(--fg-muted)" fontSize="13">
+              {row.meta}
+            </text>
+            <text x="580" y={y + 36} fill="var(--fg)" fontSize="14" fontWeight="560" textAnchor="end">
+              {row.left}
+            </text>
+            <rect x="86" y={y + 62} width="470" height="6" rx="3" fill="var(--surface-strong)" />
+            <rect
+              x="86"
+              y={y + 62}
+              width={470 * (Number.parseInt(row.left, 10) / 100)}
+              height="6"
+              rx="3"
+              fill="var(--accent)"
+            />
+          </g>
+        );
+      })}
+      </g>
     </Frame>
   );
 }
