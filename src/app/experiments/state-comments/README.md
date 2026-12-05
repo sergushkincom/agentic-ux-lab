@@ -11,7 +11,20 @@ the exact UI state (`step`, `picker`, and frame width) in addition to text, and 
 can restore that state on click.
 
 The route is intentionally local-first: URL state for shareability, `localStorage` for
-persistence, and no backend.
+persistence, and no backend. The time row is wider than a 360 px frame, so the seeded
+note about the clipped picker is true when you open it.
+
+## The class of problem
+
+A comment that names a page still leaves the next person to rebuild the moment.
+What was open, which step, and how wide the screen was are part of the note, or
+the note is about a different screen than the one they open. The same miss shows
+up in a design critique, a bug report, and a support reply.
+
+This prototype keeps that moment on the comment. The frame width, the step, and
+whether the picker is open travel with the words, in the list and in the link.
+
+[DENYS: what I'd test next]
 
 ## Four decisions I'd defend
 
@@ -39,8 +52,9 @@ for this lab.
 
 ## Deliberately not built
 
-Real multi-user sync · snapshots of full form data per comment · auth · backend storage ·
-design review threads · notifications · automated screenshot capture.
+Real multi-user sync · a snapshot of the chosen person and time stored with the comment ·
+turning a resolved comment into a test · auth · backend storage · design review threads ·
+notifications · automated screenshot capture.
 
 ## Running it
 

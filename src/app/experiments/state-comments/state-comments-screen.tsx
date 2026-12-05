@@ -1,6 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+  type RefObject,
+} from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import {
   SEEDED_COMMENTS,
@@ -22,14 +31,58 @@ import {
   type PrototypeStep,
 } from "./url-state";
 
-const PEOPLE = ["Ava Patel", "Maya Chen", "Noah Rivera"];
-const TIME_SLOTS = ["09:30", "10:30", "11:00", "14:30", "16:00"];
+const PEOPLE = [
+  { name: "Ava Patel", role: "Product" },
+  { name: "Maya Chen", role: "Research" },
+  { name: "Noah Rivera", role: "Support" },
+] as const;
+
+const TIME_SLOTS = [
+  { value: "09:30", hint: "Early" },
+  { value: "10:30", hint: "Morning" },
+  { value: "11:00", hint: "Late am" },
+  { value: "14:30", hint: "Afternoon" },
+  { value: "16:00", hint: "Late" },
+] as const;
+
+const STEP_LABEL: Record<PrototypeStep, string> = {
+  1: "Person",
+  2: "Time",
+  3: "Confirm",
+};
 
 function createCommentId(): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
     return crypto.randomUUID();
   }
   return `comment-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function sameState(a: PrototypeState, b: PrototypeState): boolean {
+  return a.step === b.step && a.picker === b.picker && a.width === b.width;
+}
+
+function radioKeyDown<T extends string | number>(
+  event: KeyboardEvent,
+  values: readonly T[],
+  current: T,
+  onSelect: (value: T) => void,
+  focusTarget: (value: T) => void,
+) {
+  const key = event.key;
+  if (key !== "ArrowRight" && key !== "ArrowLeft" && key !== "ArrowUp" && key !== "ArrowDown" && key !== "Home" && key !== "End") {
+    return;
+  }
+  event.preventDefault();
+  const index = Math.max(0, values.indexOf(current));
+  let next = index;
+  if (key === "ArrowRight" || key === "ArrowDown") next = (index + 1) % values.length;
+  else if (key === "ArrowLeft" || key === "ArrowUp") next = (index - 1 + values.length) % values.length;
+  else if (key === "Home") next = 0;
+  else next = values.length - 1;
+  const value = values[next];
+  onSelect(value);
+  requestAnimationFrame(() => focusTarget(value));
 }
 
 export function StateCommentsScreen() {
@@ -40,10 +93,26 @@ export function StateCommentsScreen() {
   const [hideResolved, setHideResolved] = useState(false);
   const [copyFeedbackId, setCopyFeedbackId] = useState<string | null>(null);
   const [freshId, setFreshId] = useState<string | null>(null);
-  const [selectedPerson, setSelectedPerson] = useState(PEOPLE[0]);
-  const [selectedTime, setSelectedTime] = useState(TIME_SLOTS[1]);
+  const [selectedPerson, setSelectedPerson] = useState<string>(PEOPLE[0].name);
+  const [selectedTime, setSelectedTime] = useState<string>(TIME_SLOTS[1].value);
+  const [held, setHeld] = useState(false);
   const [urlStateReady, setUrlStateReady] = useState(false);
   const [commentsStoreReady, setCommentsStoreReady] = useState(false);
+  const [motionOn, setMotionOn] = useState(false);
+  const [liveMessage, setLiveMessage] = useState("");
+  const notesHeadingId = useId();
+  const commentFieldId = useId();
+  const stampId = useId();
+  const pickerId = useId();
+  const deviceRef = useRef<HTMLDivElement>(null);
+  const matScrollRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const widthRefs = useRef(new Map<PrototypeFrameWidth, HTMLButtonElement>());
+  const stepRefs = useRef(new Map<PrototypeStep, HTMLButtonElement>());
+  const personRefs = useRef(new Map<string, HTMLButtonElement>());
+  const chipRefs = useRef(new Map<string, HTMLButtonElement>());
+
+  const ready = urlStateReady && commentsStoreReady;
 
   useEffect(() => {
     const restored = parseStateFromSearch(window.location.search);
@@ -52,10 +121,7 @@ export function StateCommentsScreen() {
   }, []);
 
   useEffect(() => {
-    if (!urlStateReady) {
-      return;
-    }
-
+    if (!urlStateReady) return;
     const nextSearch = `?${serializeStateToSearch(prototypeState)}`;
     if (window.location.search !== nextSearch) {
       window.history.replaceState({}, "", `${window.location.pathname}${nextSearch}`);
@@ -64,47 +130,64 @@ export function StateCommentsScreen() {
 
   useEffect(() => {
     const stored = readStoredComments(window.localStorage);
-    if (stored) {
-      setComments(stored);
-    }
+    if (stored) setComments(stored);
     setCommentsStoreReady(true);
   }, []);
 
   useEffect(() => {
-    if (!commentsStoreReady) {
-      return;
-    }
+    if (!commentsStoreReady) return;
     writeStoredComments(window.localStorage, comments);
   }, [comments, commentsStoreReady]);
 
   useEffect(() => {
-    if (prototypeState.picker !== "open") {
-      return;
-    }
+    if (!ready) return;
+    const id = window.requestAnimationFrame(() => setMotionOn(true));
+    return () => window.cancelAnimationFrame(id);
+  }, [ready]);
 
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") {
-        return;
-      }
+  useEffect(() => {
+    if (prototypeState.picker !== "open") return;
+    const closeOnEscape = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
       setPrototypeState((prev) => ({ ...prev, picker: "closed" }));
+      triggerRef.current?.focus({ preventScroll: true });
     };
-
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [prototypeState.picker]);
 
   useEffect(() => {
-    if (!copyFeedbackId) {
-      return;
-    }
+    const scroller = matScrollRef.current;
+    const frame = deviceRef.current;
+    if (!scroller || !frame) return;
+    const align = () => {
+      const scrollerBox = scroller.getBoundingClientRect();
+      const frameBox = frame.getBoundingClientRect();
+      const delta = frameBox.left - scrollerBox.left - (scrollerBox.width - frameBox.width) / 2;
+      if (Math.abs(delta) > 1) scroller.scrollLeft += delta;
+    };
+    align();
+    let followUp = 0;
+    const first = window.requestAnimationFrame(() => {
+      followUp = window.requestAnimationFrame(align);
+    });
+    frame.addEventListener("transitionend", align);
+    return () => {
+      window.cancelAnimationFrame(first);
+      window.cancelAnimationFrame(followUp);
+      frame.removeEventListener("transitionend", align);
+    };
+  }, [prototypeState.width, ready]);
+
+  useEffect(() => {
+    if (!copyFeedbackId) return;
     const timeout = window.setTimeout(() => setCopyFeedbackId(null), 1_500);
     return () => window.clearTimeout(timeout);
   }, [copyFeedbackId]);
 
   useEffect(() => {
-    if (!freshId) {
-      return;
-    }
+    if (!freshId) return;
     const timeout = window.setTimeout(() => setFreshId(null), 2_500);
     return () => window.clearTimeout(timeout);
   }, [freshId]);
@@ -114,9 +197,19 @@ export function StateCommentsScreen() {
     [comments, hideResolved],
   );
 
-  const frameTransition = reducedMotion ? "" : "transition-[width] duration-300 ease-out";
+  const armPulse = () => {
+    const el = deviceRef.current;
+    if (!el || reducedMotion) return;
+    el.classList.remove(styles.pulse);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        el.classList.add(styles.pulse);
+      });
+    });
+  };
 
   const setStep = (step: PrototypeStep) => {
+    setHeld(false);
     setPrototypeState((prev) => ({
       ...prev,
       step,
@@ -135,9 +228,7 @@ export function StateCommentsScreen() {
   const handleAddComment = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const text = draftComment.trim();
-    if (!text) {
-      return;
-    }
+    if (!text) return;
 
     const snapshot = normalizeState(prototypeState);
     const nextComment: PrototypeComment = {
@@ -151,6 +242,7 @@ export function StateCommentsScreen() {
     setFreshId(nextComment.id);
     setComments((prev) => [nextComment, ...prev]);
     setDraftComment("");
+    setLiveMessage("Comment added for this frame.");
   };
 
   const toggleResolved = (id: string) => {
@@ -162,7 +254,11 @@ export function StateCommentsScreen() {
   };
 
   const restoreCommentState = (state: PrototypeState) => {
-    setPrototypeState(normalizeState(state));
+    const next = normalizeState(state);
+    setHeld(false);
+    setPrototypeState(next);
+    setLiveMessage(`Frame set to ${formatStateChip(next)}.`);
+    armPulse();
   };
 
   const copyCommentLink = async (state: PrototypeState, commentId: string) => {
@@ -171,6 +267,7 @@ export function StateCommentsScreen() {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(url);
         setCopyFeedbackId(commentId);
+        setLiveMessage("State link copied to clipboard.");
         return;
       }
     } catch {
@@ -187,109 +284,163 @@ export function StateCommentsScreen() {
     document.execCommand("copy");
     textarea.remove();
     setCopyFeedbackId(commentId);
+    setLiveMessage("State link copied to clipboard.");
+  };
+
+  const chooseTime = (slot: string) => {
+    setSelectedTime(slot);
+    setPicker("closed");
+    triggerRef.current?.focus({ preventScroll: true });
+  };
+
+  const onChipKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") {
+      return;
+    }
+    event.preventDefault();
+    let next = index;
+    if (event.key === "ArrowRight") next = (index + 1) % TIME_SLOTS.length;
+    else if (event.key === "ArrowLeft") next = (index - 1 + TIME_SLOTS.length) % TIME_SLOTS.length;
+    else if (event.key === "Home") next = 0;
+    else next = TIME_SLOTS.length - 1;
+    const slot = TIME_SLOTS[next].value;
+    chipRefs.current.get(slot)?.focus({ preventScroll: true });
   };
 
   return (
-    <div className="h-full overflow-auto bg-[var(--bg)] text-[var(--fg)]">
-      <div className="mx-auto flex h-full w-full max-w-7xl flex-col gap-4 p-4 lg:flex-row lg:items-start">
-        <section className="min-w-0 flex-1 space-y-3">
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3">
-            <p className="text-xs font-medium uppercase tracking-wide text-[var(--fg-muted)]">
-              State controls
-            </p>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <div>
-                <p className="mb-2 text-xs text-[var(--fg-muted)]">Step</p>
-                <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--surface-strong)] p-1">
-                  {STEP_VALUES.map((step) => (
-                    <button
-                      key={step}
-                      type="button"
-                      className={`rounded-md px-3 py-1.5 text-sm ${
-                        prototypeState.step === step
-                          ? "bg-[var(--surface)] font-medium text-[var(--fg)] shadow-sm"
-                          : "text-[var(--fg-muted)]"
-                      }`}
-                      onClick={() => setStep(step)}
-                      aria-pressed={prototypeState.step === step}
-                    >
-                      Step {step}
-                    </button>
-                  ))}
-                </div>
+    <div className={styles.page}>
+      <div
+        className={styles.layout}
+        data-ready={ready ? "true" : "false"}
+        data-motion={motionOn ? "true" : "false"}
+      >
+        <section className={styles.stage}>
+          <p className={styles.lede}>
+            Open a note to stand in the frame it was written on: the step, the picker, and the width.
+          </p>
+
+          <div className={styles.controls}>
+            <div>
+              <p className={styles.controlLabel} id="step-label">
+                Step
+              </p>
+              <div className={styles.radios} role="radiogroup" aria-labelledby="step-label">
+                {STEP_VALUES.map((step) => (
+                  <button
+                    key={step}
+                    type="button"
+                    role="radio"
+                    aria-checked={prototypeState.step === step}
+                    aria-label={`Step ${step}, ${STEP_LABEL[step]}`}
+                    tabIndex={prototypeState.step === step ? 0 : -1}
+                    className={styles.radio}
+                    ref={(node) => {
+                      if (node) stepRefs.current.set(step, node);
+                      else stepRefs.current.delete(step);
+                    }}
+                    onClick={() => setStep(step)}
+                    onKeyDown={(event) =>
+                      radioKeyDown(event, STEP_VALUES, prototypeState.step, setStep, (value) =>
+                        stepRefs.current.get(value)?.focus(),
+                      )
+                    }
+                  >
+                    {step} {STEP_LABEL[step]}
+                  </button>
+                ))}
               </div>
-              <div>
-                <p className="mb-2 text-xs text-[var(--fg-muted)]">Frame width</p>
-                <div className="inline-flex flex-wrap rounded-lg border border-[var(--border)] bg-[var(--surface-strong)] p-1">
-                  {FRAME_WIDTH_VALUES.map((width) => (
-                    <button
-                      key={width}
-                      type="button"
-                      className={`rounded-md px-3 py-1.5 text-sm ${
-                        prototypeState.width === width
-                          ? "bg-[var(--surface)] font-medium text-[var(--fg)] shadow-sm"
-                          : "text-[var(--fg-muted)]"
-                      }`}
-                      onClick={() => setWidth(width)}
-                      aria-pressed={prototypeState.width === width}
-                    >
-                      {width}
-                    </button>
-                  ))}
-                </div>
+            </div>
+            <div>
+              <p className={styles.controlLabel} id="width-label">
+                Width
+              </p>
+              <div className={styles.radios} role="radiogroup" aria-labelledby="width-label">
+                {FRAME_WIDTH_VALUES.map((width) => (
+                  <button
+                    key={width}
+                    type="button"
+                    role="radio"
+                    aria-checked={prototypeState.width === width}
+                    aria-label={`${width} pixels`}
+                    tabIndex={prototypeState.width === width ? 0 : -1}
+                    className={styles.radio}
+                    ref={(node) => {
+                      if (node) widthRefs.current.set(width, node);
+                      else widthRefs.current.delete(width);
+                    }}
+                    onClick={() => setWidth(width)}
+                    onKeyDown={(event) =>
+                      radioKeyDown(event, FRAME_WIDTH_VALUES, prototypeState.width, setWidth, (value) =>
+                        widthRefs.current.get(value)?.focus(),
+                      )
+                    }
+                  >
+                    <span
+                      className={styles.gateMark}
+                      style={{ width: Math.round((width / 1280) * 36) + 8 }}
+                      aria-hidden="true"
+                    />
+                    {width}
+                  </button>
+                ))}
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3">
-            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-[var(--fg-muted)]">
-              Prototype frame
-            </p>
-            <div className="overflow-x-auto pb-1">
-              <div
-                className={`mx-auto w-fit rounded-[20px] border border-[var(--border)] bg-[var(--surface-strong)] ${frameTransition}`}
-                style={{ width: prototypeState.width }}
-              >
-                <div className="overflow-hidden rounded-[20px]">
-                  <div className="border-b border-[var(--border)] bg-[var(--surface)] px-4 py-3">
-                    <p className="text-xs uppercase tracking-wide text-[var(--fg-muted)]">Book a meeting</p>
-                    <p className="mt-1 text-sm font-medium">Step {prototypeState.step} of 3</p>
+          <div className={styles.matScroll} ref={matScrollRef}>
+            <div className={styles.mat}>
+              <div className={styles.crop}>
+                <span className={`${styles.mark} ${styles.markTL}`} aria-hidden="true" />
+                <span className={`${styles.mark} ${styles.markTR}`} aria-hidden="true" />
+                <span className={`${styles.mark} ${styles.markBL}`} aria-hidden="true" />
+                <span className={`${styles.mark} ${styles.markBR}`} aria-hidden="true" />
+                <div
+                  className={styles.device}
+                  data-frame
+                  data-width={prototypeState.width}
+                  role="region"
+                  aria-label="Prototype frame"
+                  ref={deviceRef}
+                  style={{ width: prototypeState.width }}
+                >
+                  <div className={styles.bezel}>
+                    <span>
+                      {prototypeState.step} / 3
+                    </span>
+                    <strong>Book a meeting</strong>
+                    <span>{prototypeState.width} px</span>
                   </div>
-                  <div className="bg-[var(--surface)] p-4">
-                    {prototypeState.step === 1 ? (
-                      <StepOne selectedPerson={selectedPerson} onSelect={setSelectedPerson} />
-                    ) : null}
-                    {prototypeState.step === 2 ? (
-                      <StepTwo
-                        selectedTime={selectedTime}
-                        onSelectTime={setSelectedTime}
-                        picker={prototypeState.picker}
-                        width={prototypeState.width}
-                        onSetPicker={setPicker}
-                        reducedMotion={reducedMotion}
-                      />
-                    ) : null}
-                    {prototypeState.step === 3 ? (
-                      <StepThree person={selectedPerson} time={selectedTime} />
-                    ) : null}
+                  <div className={styles.screen}>
+                    <MeetingStep
+                      state={prototypeState}
+                      selectedPerson={selectedPerson}
+                      selectedTime={selectedTime}
+                      held={held}
+                      pickerId={pickerId}
+                      triggerRef={triggerRef}
+                      chipRefs={chipRefs}
+                      onPerson={setSelectedPerson}
+                      onStep={setStep}
+                      onPicker={setPicker}
+                      onChooseTime={chooseTime}
+                      onChipKeyDown={onChipKeyDown}
+                      onHold={() => setHeld(true)}
+                      personRefs={personRefs}
+                    />
                   </div>
                 </div>
               </div>
             </div>
-            <p className="mt-2 text-xs text-[var(--fg-muted)]">
-              URL state: <code>?{serializeStateToSearch(prototypeState)}</code>
-            </p>
           </div>
         </section>
 
-        <aside className="w-full shrink-0 lg:max-w-md">
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-sm font-medium">Comments</h2>
-              <label className="inline-flex items-center gap-2 text-xs text-[var(--fg-muted)]">
+        <aside className={styles.notes} data-notes aria-labelledby={notesHeadingId}>
+          <div className={styles.notesCard}>
+            <div className={styles.notesHead}>
+              <h2 id={notesHeadingId}>Comments</h2>
+              <label className={styles.filter}>
                 <input
                   type="checkbox"
-                  className="h-3.5 w-3.5 accent-[var(--accent)]"
                   checked={hideResolved}
                   onChange={(event) => setHideResolved(event.target.checked)}
                 />
@@ -297,35 +448,30 @@ export function StateCommentsScreen() {
               </label>
             </div>
 
-            <form className="mt-3 space-y-2" onSubmit={handleAddComment}>
-              <label htmlFor="new-comment" className="text-xs text-[var(--fg-muted)]">
-                Add comment (captures current step, picker, and width)
-              </label>
+            <form className={styles.composer} onSubmit={handleAddComment}>
+              <label htmlFor={commentFieldId}>Add comment</label>
+              <p className={`${styles.stamp} ${styles.liveStamp}`} id={stampId}>
+                <span className={styles.pin} aria-hidden="true" />
+                {formatStateChip(prototypeState)}
+              </p>
               <textarea
-                id="new-comment"
+                id={commentFieldId}
+                className={styles.field}
                 value={draftComment}
                 onChange={(event) => setDraftComment(event.target.value)}
                 rows={3}
-                className="w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--surface-strong)] px-3 py-2 text-sm text-[var(--fg)]"
-                placeholder="Describe what feels off in this exact state…"
+                aria-describedby={stampId}
+                placeholder="What should the next person see in this frame?"
               />
-              <button
-                type="submit"
-                className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
-                disabled={!draftComment.trim()}
-              >
+              <button className={styles.submit} type="submit" disabled={!draftComment.trim()}>
                 Add comment
               </button>
             </form>
 
-            <ul className="mt-4">
+            <ul className={styles.list}>
               {visibleComments.length === 0 ? (
-                <EmptyFilter
-                  filtered={hideResolved}
-                  onShowResolved={() => setHideResolved(false)}
-                />
+                <EmptyFilter filtered={hideResolved} onShowResolved={() => setHideResolved(false)} />
               ) : null}
-
               {visibleComments.map((comment, index) => (
                 <CommentItem
                   key={comment.id}
@@ -334,6 +480,7 @@ export function StateCommentsScreen() {
                   reducedMotion={reducedMotion}
                   spaced={index < visibleComments.length - 1}
                   copied={copyFeedbackId === comment.id}
+                  matched={sameState(comment.state, prototypeState)}
                   onRestore={restoreCommentState}
                   onToggleResolved={toggleResolved}
                   onCopyLink={copyCommentLink}
@@ -344,9 +491,176 @@ export function StateCommentsScreen() {
         </aside>
       </div>
       <p className="sr-only" aria-live="polite">
-        {copyFeedbackId ? "State link copied to clipboard." : ""}
+        {liveMessage}
       </p>
     </div>
+  );
+}
+
+function MeetingStep({
+  state,
+  selectedPerson,
+  selectedTime,
+  held,
+  pickerId,
+  triggerRef,
+  chipRefs,
+  personRefs,
+  onPerson,
+  onStep,
+  onPicker,
+  onChooseTime,
+  onChipKeyDown,
+  onHold,
+}: {
+  state: PrototypeState;
+  selectedPerson: string;
+  selectedTime: string;
+  held: boolean;
+  pickerId: string;
+  triggerRef: RefObject<HTMLButtonElement | null>;
+  chipRefs: RefObject<Map<string, HTMLButtonElement>>;
+  personRefs: RefObject<Map<string, HTMLButtonElement>>;
+  onPerson: (name: string) => void;
+  onStep: (step: PrototypeStep) => void;
+  onPicker: (picker: PrototypeState["picker"]) => void;
+  onChooseTime: (slot: string) => void;
+  onChipKeyDown: (event: KeyboardEvent<HTMLButtonElement>, index: number) => void;
+  onHold: () => void;
+}) {
+  const personNames = PEOPLE.map((person) => person.name);
+
+  return (
+    <>
+      {state.step === 1 ? (
+        <div className={styles.pad}>
+          <p className={styles.kicker}>Step 1</p>
+          <h3 className={styles.stepTitle}>Who is it with?</h3>
+          <div className={styles.personList} role="radiogroup" aria-label="Person">
+            {PEOPLE.map((person) => (
+              <button
+                key={person.name}
+                type="button"
+                role="radio"
+                aria-checked={selectedPerson === person.name}
+                tabIndex={selectedPerson === person.name ? 0 : -1}
+                className={styles.person}
+                ref={(node) => {
+                  if (node) personRefs.current.set(person.name, node);
+                  else personRefs.current.delete(person.name);
+                }}
+                onClick={() => onPerson(person.name)}
+                onKeyDown={(event) =>
+                  radioKeyDown(event, personNames, selectedPerson, onPerson, (value) =>
+                    personRefs.current.get(value)?.focus(),
+                  )
+                }
+              >
+                <span className={styles.personName}>{person.name}</span>
+                <span className={styles.personRole}>{person.role}</span>
+              </button>
+            ))}
+          </div>
+          <div className={styles.nav}>
+            <button type="button" className={styles.primary} onClick={() => onStep(2)}>
+              Continue
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {state.step === 2 ? (
+        <>
+          <div className={styles.pad}>
+            <p className={styles.kicker}>Step 2</p>
+            <h3 className={styles.stepTitle}>When should it be?</h3>
+            <div className={styles.timeRow}>
+              <p className={styles.clock}>{selectedTime}</p>
+              <button
+                type="button"
+                className={styles.pickerToggle}
+                ref={triggerRef}
+                aria-expanded={state.picker === "open"}
+                aria-controls={pickerId}
+                onClick={() => onPicker(state.picker === "open" ? "closed" : "open")}
+              >
+                {state.picker === "open" ? "Close picker" : "Open picker"}
+              </button>
+            </div>
+          </div>
+          <div className={styles.picker} data-open={state.picker === "open" ? "true" : "false"}>
+            <div className={styles.pickerClip}>
+              {state.picker === "open" ? (
+                <div
+                  className={styles.track}
+                  id={pickerId}
+                  role="listbox"
+                  aria-label="Time slots"
+                  aria-orientation="horizontal"
+                  data-picker-track
+                >
+                  {TIME_SLOTS.map((slot, index) => (
+                    <button
+                      key={slot.value}
+                      type="button"
+                      role="option"
+                      aria-selected={slot.value === selectedTime}
+                      tabIndex={slot.value === selectedTime ? 0 : -1}
+                      className={styles.chip}
+                      ref={(node) => {
+                        if (node) chipRefs.current.set(slot.value, node);
+                        else chipRefs.current.delete(slot.value);
+                      }}
+                      onClick={() => onChooseTime(slot.value)}
+                      onKeyDown={(event) => onChipKeyDown(event, index)}
+                    >
+                      <span className={styles.chipTime}>{slot.value}</span>
+                      <span className={styles.chipHint}>{slot.hint}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div id={pickerId} hidden />
+              )}
+            </div>
+          </div>
+          <div className={styles.pad}>
+            <div className={styles.nav}>
+              <button type="button" className={styles.quiet} onClick={() => onStep(1)}>
+                Back
+              </button>
+              <button type="button" className={styles.primary} onClick={() => onStep(3)}>
+                Continue
+              </button>
+            </div>
+          </div>
+        </>
+      ) : null}
+
+      {state.step === 3 ? (
+        <div className={styles.pad}>
+          <p className={styles.kicker}>Step 3</p>
+          <h3 className={styles.stepTitle}>Confirm</h3>
+          <div className={styles.personList}>
+            <p className={styles.personName}>{selectedPerson}</p>
+            <p className={styles.clock}>{selectedTime}</p>
+          </div>
+          <div className={styles.nav}>
+            <button type="button" className={styles.quiet} onClick={() => onStep(2)}>
+              Back
+            </button>
+            <button type="button" className={styles.primary} onClick={onHold}>
+              Confirm meeting
+            </button>
+          </div>
+          {held ? (
+            <p className={styles.held}>
+              Noted for {selectedPerson} at {selectedTime}. Nothing is sent.
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+    </>
   );
 }
 
@@ -382,20 +696,11 @@ function EmptyFilter({
   onShowResolved: () => void;
 }) {
   return (
-    <li
-      role="status"
-      className="rounded-lg border border-dashed border-[var(--border)] px-4 py-6 text-center"
-    >
+    <li role="status" className={styles.empty}>
       <EmptyCommentsIcon />
-      <p className="mt-2 text-sm text-[var(--fg-muted)]">
-        {filtered ? "No open comments." : "No comments yet."}
-      </p>
+      <p>{filtered ? "No open comments." : "No comments yet."}</p>
       {filtered ? (
-        <button
-          type="button"
-          className="mt-3 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium text-[var(--fg)]"
-          onClick={onShowResolved}
-        >
+        <button type="button" className={styles.textBtn} onClick={onShowResolved}>
           Show resolved
         </button>
       ) : null}
@@ -405,23 +710,8 @@ function EmptyFilter({
 
 function EmptyCommentsIcon() {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      width="32"
-      height="32"
-      aria-hidden="true"
-      className="mx-auto text-[var(--fg-muted)]"
-      fill="none"
-    >
-      <rect
-        x="5.5"
-        y="6.5"
-        width="21"
-        height="14"
-        rx="3.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
+    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none">
+      <rect x="5.5" y="6.5" width="21" height="14" rx="3.5" stroke="currentColor" strokeWidth="1.5" />
       <path
         d="M12 26.5 14.8 20.5H20"
         stroke="currentColor"
@@ -439,6 +729,7 @@ function CommentItem({
   reducedMotion,
   spaced,
   copied,
+  matched,
   onRestore,
   onToggleResolved,
   onCopyLink,
@@ -448,6 +739,7 @@ function CommentItem({
   reducedMotion: boolean;
   spaced: boolean;
   copied: boolean;
+  matched: boolean;
   onRestore: (state: PrototypeState) => void;
   onToggleResolved: (id: string) => void;
   onCopyLink: (state: PrototypeState, commentId: string) => void;
@@ -462,40 +754,26 @@ function CommentItem({
       className={arriving ? `${styles.row} ${styles.live}` : styles.row}
     >
       <div className={styles.clip}>
-        <div className={spaced ? "pb-2" : undefined}>
+        <div className={spaced ? styles.itemPad : undefined}>
           <div
             data-highlight={highlight ? "on" : "off"}
-            className={`rounded-lg border border-[var(--border)] p-2 ${
-              comment.resolved
-                ? "bg-[var(--surface-strong)] text-[var(--fg-muted)]"
-                : "bg-[var(--surface)]"
+            className={`${styles.card} ${comment.resolved ? styles.cardResolved : ""} ${
+              matched ? styles.cardMatch : ""
             } ${highlight ? styles.wash : ""}`}
           >
-            <button
-              type="button"
-              className="w-full rounded-md px-2 py-1 text-left"
-              onClick={() => onRestore(comment.state)}
-            >
-              <p className="text-sm">{comment.text}</p>
-              <p className="mt-1 text-xs">
-                <span className="rounded-md bg-[var(--surface-strong)] px-2 py-0.5">
-                  {formatStateChip(comment.state)}
-                </span>
-              </p>
+            <button type="button" className={styles.commentBtn} onClick={() => onRestore(comment.state)} aria-current={matched ? "true" : undefined}>
+              <p className={styles.commentText}>{comment.text}</p>
+              <span className={styles.stamp}>
+                <span className={styles.pin} aria-hidden="true" />
+                {formatStateChip(comment.state)}
+              </span>
             </button>
-            <div className="mt-2 flex flex-wrap gap-2 px-2 pb-1">
-              <button
-                type="button"
-                className="rounded-md border border-[var(--border)] px-2 py-1 text-xs"
-                onClick={() => onToggleResolved(comment.id)}
-              >
+            <div className={styles.actions}>
+              {matched ? <span className={styles.here}>On this frame</span> : null}
+              <button type="button" className={styles.textBtn} onClick={() => onToggleResolved(comment.id)}>
                 {comment.resolved ? "Mark unresolved" : "Mark resolved"}
               </button>
-              <button
-                type="button"
-                className="rounded-md border border-[var(--border)] px-2 py-1 text-xs"
-                onClick={() => onCopyLink(comment.state, comment.id)}
-              >
+              <button type="button" className={styles.textBtn} onClick={() => onCopyLink(comment.state, comment.id)}>
                 {copied ? "Copied" : "Copy link"}
               </button>
             </div>
@@ -503,129 +781,5 @@ function CommentItem({
         </div>
       </div>
     </li>
-  );
-}
-
-function StepOne({
-  selectedPerson,
-  onSelect,
-}: {
-  selectedPerson: string;
-  onSelect: (person: string) => void;
-}) {
-  return (
-    <div className="space-y-3">
-      <p className="text-sm text-[var(--fg-muted)]">Choose who this meeting is with.</p>
-      <ul className="space-y-2">
-        {PEOPLE.map((person) => (
-          <li key={person}>
-            <button
-              type="button"
-              className={`w-full rounded-lg border px-3 py-2 text-left text-sm ${
-                selectedPerson === person
-                  ? "border-[var(--accent)] bg-[var(--surface-strong)]"
-                  : "border-[var(--border)] bg-[var(--surface)]"
-              }`}
-              onClick={() => onSelect(person)}
-            >
-              {person}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function StepTwo({
-  selectedTime,
-  onSelectTime,
-  picker,
-  width,
-  onSetPicker,
-  reducedMotion,
-}: {
-  selectedTime: string;
-  onSelectTime: (slot: string) => void;
-  picker: PrototypeState["picker"];
-  width: PrototypeFrameWidth;
-  onSetPicker: (picker: PrototypeState["picker"]) => void;
-  reducedMotion: boolean;
-}) {
-  const popoverTransition = reducedMotion ? "" : "transition-[opacity,transform] duration-180 ease-out";
-
-  return (
-    <div className="space-y-3">
-      <p className="text-sm text-[var(--fg-muted)]">Pick a time slot.</p>
-      <div className="relative overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-strong)] p-3">
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <p className="text-xs text-[var(--fg-muted)]">Selected slot</p>
-            <p className="text-sm font-medium">{selectedTime}</p>
-          </div>
-          <div className="relative">
-            <button
-              type="button"
-              className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm"
-              onClick={() => onSetPicker(picker === "open" ? "closed" : "open")}
-              aria-expanded={picker === "open"}
-              aria-haspopup="listbox"
-            >
-              {picker === "open" ? "Close picker" : "Open picker"}
-            </button>
-            {picker === "open" ? (
-              <div
-                className={`absolute top-[calc(100%+0.5rem)] z-10 w-52 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-2 shadow-lg ${popoverTransition}`}
-                style={{ right: width === 360 ? -56 : 0 }}
-              >
-                <ul className="space-y-1" role="listbox" aria-label="Time slots">
-                  {TIME_SLOTS.map((slot) => (
-                    <li key={slot}>
-                      <button
-                        type="button"
-                        className={`w-full rounded-md px-2 py-1 text-left text-sm ${
-                          slot === selectedTime ? "bg-[var(--surface-strong)] font-medium" : ""
-                        }`}
-                        onClick={() => {
-                          onSelectTime(slot);
-                          onSetPicker("closed");
-                        }}
-                      >
-                        {slot}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </div>
-        </div>
-      </div>
-      <p className="text-xs text-[var(--fg-muted)]">
-        At 360 px with the picker open, this intentionally clips to reproduce the referenced bug.
-      </p>
-    </div>
-  );
-}
-
-function StepThree({ person, time }: { person: string; time: string }) {
-  return (
-    <div className="space-y-3">
-      <p className="text-sm text-[var(--fg-muted)]">Review before confirm.</p>
-      <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-strong)] p-3 text-sm">
-        <p>
-          <span className="text-[var(--fg-muted)]">With:</span> {person}
-        </p>
-        <p className="mt-1">
-          <span className="text-[var(--fg-muted)]">Time:</span> {time}
-        </p>
-      </div>
-      <button
-        type="button"
-        className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-sm font-medium text-white"
-      >
-        Confirm meeting
-      </button>
-    </div>
   );
 }
