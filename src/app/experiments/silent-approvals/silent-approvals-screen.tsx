@@ -157,9 +157,10 @@ export function SilentApprovalsScreen() {
       <div className={styles.wrap}>
         <p className={styles.kicker}>Waiting for a person</p>
         <p className={styles.lede}>
-          Forty flows are waiting. They are grouped by what a yes would do, so one decision
-          covers a whole group. A flow that does not fit is set aside, and that decision does
-          not cover it. Each slip still shows when it arrived. That time does not set the order.
+          Flows are waiting for a person. They are grouped by what a yes would do, so one
+          decision covers a whole group. A flow that does not fit is set aside, and that
+          decision does not cover it. Each slip still shows when it arrived. That time does
+          not set the order.
         </p>
         <p className={styles.tally}>{summaryLine(FLOWS, state)}</p>
         <p role="status" aria-atomic="true" className={styles.status}>
