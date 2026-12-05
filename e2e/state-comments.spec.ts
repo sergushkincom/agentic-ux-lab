@@ -49,6 +49,64 @@ test("a new comment opens into the list and is highlighted", async ({ page }) =>
   expect(entrance).toContain("opacity");
 });
 
+test("the seeded clip note restores step 2 with the picker open at 360 px", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/experiments/state-comments");
+  await page.getByRole("radio", { name: "768 pixels" }).click();
+  await page.getByRole("button", { name: /The picker clipped while open at 360 px/ }).click();
+
+  await expect(page).toHaveURL(/step=2&picker=open&w=360/);
+  await expect(page.getByRole("listbox", { name: "Time slots" })).toBeVisible();
+
+  const frame = page.locator("[data-frame]");
+  await expect.poll(async () => Math.round((await frame.boundingBox())?.width ?? 0)).toBe(360);
+
+  const overflow = await page.locator("[data-picker-track]").evaluate((el) => {
+    const track = el.getBoundingClientRect();
+    const frameEl = el.closest("[data-frame]");
+    if (!frameEl) return 0;
+    return track.right - frameEl.getBoundingClientRect().right;
+  });
+  expect(overflow).toBeGreaterThan(40);
+});
+
+test("escape closes the time picker", async ({ page }) => {
+  await page.goto("/experiments/state-comments?step=2&picker=open&w=768");
+  await expect(page.getByRole("listbox", { name: "Time slots" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("listbox", { name: "Time slots" })).toHaveCount(0);
+  await expect(page).toHaveURL(/picker=closed/);
+});
+
+test("at a narrow page the comments sit below the frame", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/experiments/state-comments");
+  const frameBox = await page.locator("[data-frame]").boundingBox();
+  const notesBox = await page.locator("[data-notes]").boundingBox();
+  expect(frameBox).not.toBeNull();
+  expect(notesBox).not.toBeNull();
+  expect(notesBox!.y).toBeGreaterThan(frameBox!.y + frameBox!.height - 2);
+});
+
+test("a comment is still in localStorage after reload", async ({ page }) => {
+  await page.goto("/experiments/state-comments");
+  const text = "Keep this note after reload.";
+  await page.getByLabel(/Add comment/).fill(text);
+  await page.getByRole("button", { name: "Add comment" }).click();
+  await expect(page.getByText(text)).toBeVisible();
+
+  const raw = await page.evaluate((key) => window.localStorage.getItem(key), STORAGE_KEY);
+  expect(raw).toContain(text);
+  await page.addInitScript(
+    ({ key, value }) => {
+      window.localStorage.setItem(key, value);
+    },
+    { key: STORAGE_KEY, value: raw ?? "" },
+  );
+  await page.reload();
+  await expect(page.getByText(text)).toBeVisible();
+});
+
 test("reduced motion shows a new comment still, with no highlight", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/experiments/state-comments");

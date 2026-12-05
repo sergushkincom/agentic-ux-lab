@@ -61,7 +61,7 @@ Shipped and live:
 - Open Graph image for links to the site.
 - Unit tests for the usage-widget formatters and the translation-trust script, plus the Playwright smoke.
 
-State comments is a route on this branch. It pins feedback to the step, the open picker, and the frame width. It is not on the lab site until this branch merges.
+State comments is a route in this repo. A note stores the step, whether the time picker is open, and the frame width. Opening the note puts that frame back, including the seeded note about the picker clipping at 360 px. Comments stay in localStorage. The link is that state.
 
 Draft review is a route on this branch. A scripted reply is reviewed by the decisions the assistant made, not by paragraph: keep, change, or ask why. It is not on the lab site until this branch merges.
 
@@ -84,4 +84,4 @@ Each experiment README lists what that screen does not do. In short: no model ca
 - One experiment answers one question. Do not widen a screen past its README.
 - Owner: Denys Sergushkin. He merges.
 
-State comments: a new comment opens into the list and a short highlight fades. The empty filter shows an icon, a line, and Show resolved. Reduced motion keeps both still.
+State comments: the prototype sits in a measured frame. Opening a note restores the step, the picker, and the width. A new comment opens into the list and a short highlight fades. The empty filter shows an icon, a line, and Show resolved. Reduced motion keeps the motion still.
