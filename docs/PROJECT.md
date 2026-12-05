@@ -10,7 +10,7 @@ A person who lands on the repo and needs to see the interaction, not only read a
 
 ## What runs in this repo
 
-Seven experiments are routes here. Usage widget and Translation trust are on the lab site and lead the README as a short GIF. State comments, Draft review, Quiet approvals, Absence coverage, and Sourced answers are routes here and have no README GIF yet.
+Eight experiments are routes here. Usage widget and Translation trust are on the lab site and lead the README as a short GIF. State comments, Draft review, Quiet approvals, Absence coverage, Sourced answers, and Silent approvals are routes here and have no README GIF yet.
 
 | Experiment | Question | Live | README |
 | --- | --- | --- | --- |
@@ -21,8 +21,9 @@ Seven experiments are routes here. Usage widget and Translation trust are on the
 | Quiet approvals | When many agent actions are waiting, how does a person approve by consequence, with the ones that do not fit pulled out? | Route `/experiments/quiet-approvals` | — |
 | Absence coverage | When an assistant covers for you for a week, what was it allowed to do, who decided, and what do you read first on Monday morning? | Route `/experiments/absence-coverage` | — |
 | Sourced answers | When an assistant answers from your documents, how do you tell a sentence that rests on a source from a confident guess, without reading every source? | Route `/experiments/sourced-answers` | — |
+| Silent approvals | What does the interface look like when forty flows are waiting for a person instead of one, and a single decision covers every flow that would do the same thing? | Route `/experiments/silent-approvals` | — |
 
-Translation trust, State comments, Draft review, Quiet approvals, Absence coverage, and Sourced answers have no number. The source does not publish one.
+Translation trust, State comments, Draft review, Quiet approvals, Absence coverage, Sourced answers, and Silent approvals have no number. The source does not publish one.
 
 The usage-widget GIF is the widget in use: effort goes from Medium to High, and the binding window flips from time left to time early. Right-click changes the size.
 
@@ -69,6 +70,8 @@ Quiet approvals groups pending actions by consequence. One decision covers a gro
 Absence coverage is a route on this branch. A plan set on Friday decides what the Monday report says about one scripted week. It is not on the lab site until this branch merges.
 
 Sourced answers is a route on this branch. Each sentence of a scripted answer says what it rests on: one passage, several passages put together, or nothing. It is not on the lab site until this branch merges.
+
+Silent approvals groups forty waiting flows by what a yes would do. One decision covers a group. Flows that do not fit are set aside.
 
 ## Out of scope
 

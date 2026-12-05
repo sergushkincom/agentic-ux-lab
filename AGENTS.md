@@ -4,9 +4,11 @@ This is a design lab. Each experiment is a small interactive prototype that answ
 
 ## Experiments
 
-Internal routes live under `src/app/experiments/<slug>/` and are registered in `src/lib/experiments.ts`. The home page and the experiment shell both read that registry. A new internal experiment needs a registry row, a `page.tsx`, a `README.md` (the question, the decisions, and what was left out), and a row in the root README table.
+Internal routes live under `src/app/experiments/<slug>/` and are registered in `src/lib/experiments.ts`. The home page and the experiment shell both read that registry. A new internal experiment needs a registry row, a `page.tsx`, a `README.md` (the question, the decisions, and what was left out), a row in the root README table, and a line in `docs/PROJECT.md`.
 
 State comments (`/experiments/state-comments`) pins a note to the step, the open picker, and the frame width. Notes stay in `localStorage`. The shareable link is that state. Opening a note puts the frame back.
+
+Silent approvals (`/experiments/silent-approvals`) groups forty waiting flows by what a yes would do. One decision covers a group. Flows that do not fit are set aside.
 
 External experiments are registry rows with an `href`. They have no route in this repo.
 
@@ -17,4 +19,4 @@ External experiments are registry rows with an `href`. They have no route in thi
 - Keyboard access, visible focus, and `prefers-reduced-motion` (instant or final state).
 - After a change, run `npm run build` and fix it until it passes. CI also runs typecheck, `check:registry`, `check:translation`, unit tests, lint, and Playwright smoke.
 
-The owner merges. Do not push to `main`.
+The owner reviews and merges. Do not push to `main`.
