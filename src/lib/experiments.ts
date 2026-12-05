@@ -66,6 +66,12 @@ export const experiments: Experiment[] = [
       "When an assistant answers from your documents, how do you tell a sentence that rests on a source from a confident guess, without reading every source?",
   },
   {
+    slug: "silent-approvals",
+    title: "Silent approvals",
+    question:
+      "What does the interface look like when forty flows are waiting for a person instead of one, and a single decision covers every flow that would do the same thing?",
+  },
+  {
     slug: "knowledge-atlas",
     title: "Knowledge Atlas",
     question:
