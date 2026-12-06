@@ -10,7 +10,7 @@ A person who lands on the repo and needs to see the interaction, not only read a
 
 ## What runs in this repo
 
-Eight experiments are routes here. Usage widget and Translation trust are on the lab site and lead the README as a short GIF. State comments, Draft review, Quiet approvals, Absence coverage, Sourced answers, and Agent HUD are routes here and have no README GIF yet.
+Nine experiments are routes here. Usage widget and Translation trust are on the lab site and lead the README as a short GIF. State comments, Draft review, Quiet approvals, Absence coverage, Sourced answers, Silent approvals, and Agent HUD are routes here and have no README GIF yet.
 
 | Experiment | Question | Live | README |
 | --- | --- | --- | --- |
@@ -21,9 +21,10 @@ Eight experiments are routes here. Usage widget and Translation trust are on the
 | Quiet approvals | When many agent actions are waiting, how does a person approve by consequence, with the ones that do not fit pulled out? | Route `/experiments/quiet-approvals` | — |
 | Absence coverage | When an assistant covers for you for a week, what was it allowed to do, who decided, and what do you read first on Monday morning? | Route `/experiments/absence-coverage` | — |
 | Sourced answers | When an assistant answers from your documents, how do you tell a sentence that rests on a source from a confident guess, without reading every source? | Route `/experiments/sourced-answers` | — |
+| Silent approvals | What does the interface look like when forty flows are waiting for a person instead of one, and a single decision covers every flow that would do the same thing? | Route `/experiments/silent-approvals` | — |
 | Agent HUD | When several agents run at once, how do you see which one is waiting for you, and let it continue, without opening each one? | Route `/experiments/agent-hud` | — |
 
-Translation trust, State comments, Draft review, Quiet approvals, Absence coverage, Sourced answers, and Agent HUD have no number. The source does not publish one. The Agent HUD strip takes its idea from [Agent HUD](https://github.com/jazzenchen/agent-hud-open) (Apache-2.0) and copies none of that code.
+Translation trust, State comments, Draft review, Quiet approvals, Absence coverage, Sourced answers, Silent approvals, and Agent HUD have no number. The source does not publish one. The Agent HUD strip takes its idea from [Agent HUD](https://github.com/jazzenchen/agent-hud-open) (Apache-2.0) and copies none of that code.
 
 The usage-widget GIF is the widget in use: effort goes from Medium to High, and the binding window flips from time left to time early. Right-click changes the size.
 
@@ -61,7 +62,7 @@ Shipped and live:
 - Open Graph image for links to the site.
 - Unit tests for the usage-widget formatters and the translation-trust script, plus the Playwright smoke.
 
-State comments is a route on this branch. It pins feedback to the step, the open picker, and the frame width. It is not on the lab site until this branch merges.
+State comments is a route in this repo. A note stores the step, whether the time picker is open, and the frame width. Opening the note puts that frame back, including the seeded note about the picker clipping at 360 px. Comments stay in localStorage. The link is that state.
 
 Draft review is a route on this branch. A scripted reply is reviewed by the decisions the assistant made, not by paragraph: keep, change, or ask why. It is not on the lab site until this branch merges.
 
@@ -70,6 +71,8 @@ Quiet approvals groups pending actions by consequence. One decision covers a gro
 Absence coverage is a route on this branch. A plan set on Friday decides what the Monday report says about one scripted week. It is not on the lab site until this branch merges.
 
 Sourced answers is a route on this branch. Each sentence of a scripted answer says what it rests on: one passage, several passages put together, or nothing. It is not on the lab site until this branch merges.
+
+Silent approvals groups forty waiting flows by what a yes would do. One decision covers a group. Flows that do not fit are set aside.
 
 Agent HUD is a route on this branch. Six fictional agents sit on one strip. The ones waiting for a person lead, and one click approves or replies so that agent continues. It is not on the lab site until this branch merges.
 
@@ -84,4 +87,4 @@ Each experiment README lists what that screen does not do. In short: no model ca
 - One experiment answers one question. Do not widen a screen past its README.
 - Owner: Denys Sergushkin. He merges.
 
-State comments: a new comment opens into the list and a short highlight fades. The empty filter shows an icon, a line, and Show resolved. Reduced motion keeps both still.
+State comments: the prototype sits in a measured frame. Opening a note restores the step, the picker, and the width. A new comment opens into the list and a short highlight fades. The empty filter shows an icon, a line, and Show resolved. Reduced motion keeps the motion still.

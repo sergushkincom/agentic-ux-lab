@@ -52,6 +52,7 @@ assert.deepEqual(
     "quiet-approvals",
     "absence-coverage",
     "sourced-answers",
+    "silent-approvals",
     "agent-hud",
   ],
 );

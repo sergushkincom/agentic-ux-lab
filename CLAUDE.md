@@ -17,8 +17,9 @@ or copy — **Translation trust** (`src/app/experiments/translation-trust/`), **
 (`src/app/experiments/draft-review/`), **Quiet approvals**
 (`src/app/experiments/quiet-approvals/`), **Absence coverage**
 (`src/app/experiments/absence-coverage/`), **Sourced answers**
-(`src/app/experiments/sourced-answers/`), and **Agent HUD**
-(`src/app/experiments/agent-hud/`). Translation trust, State comments, Draft review, Quiet approvals, Absence coverage, Sourced answers, and Agent HUD have no number
+(`src/app/experiments/sourced-answers/`), **Silent approvals**
+(`src/app/experiments/silent-approvals/`), and **Agent HUD**
+(`src/app/experiments/agent-hud/`). Translation trust, State comments, Draft review, Quiet approvals, Absence coverage, Sourced answers, Silent approvals, and Agent HUD have no number
 because no source publishes one. The index also links external repos (01 workflow
 canvas, plus knowledge-atlas, keyword-tracker and permission-rings, which publish no number).
 
@@ -50,7 +51,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, `npm run typecheck`,
 for pull requests and pushes to `main`.
 
 `npm test` uses Node's built-in test runner (`node:test`) for the usage-widget formatters,
-the pure simulation step, the draft-review rules, the absence-coverage plan and Monday report, the sourced-answers grounding rules, and the agent-hud strip. Also verify UI changes by running the dev server; right-click
+the pure simulation step, the draft-review rules, the absence-coverage plan and Monday report, the sourced-answers grounding rules, the silent-approvals grouping, and the agent-hud strip. Also verify UI changes by running the dev server; right-click
 the widget to switch size (small/medium/large) and scenario.
 
 Stack: Next.js 15 (App Router), React 19, TypeScript (strict), Tailwind CSS v4 via

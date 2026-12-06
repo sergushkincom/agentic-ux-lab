@@ -42,6 +42,12 @@ export function ExperimentPreview({ slug }: { slug: string }) {
           <QuietApprovals />
         </Stage>
       );
+    case "silent-approvals":
+      return (
+        <Stage>
+          <SilentApprovals />
+        </Stage>
+      );
     case "agent-hud":
       return (
         <Stage>
@@ -509,6 +515,66 @@ function AgentHud() {
         );
       })}
       </g>
+    </Frame>
+  );
+}
+
+function SilentApprovals() {
+  const rows = [
+    { index: "01", title: "Someone would be told", count: "8", y: 24 },
+    { index: "02", title: "Money would move", count: "10", y: 136 },
+    { index: "03", title: "Only the record changes", count: "18", y: 248 },
+  ] as const;
+
+  return (
+    <Frame id="silent-approvals">
+      {rows.map((row) => (
+        <g key={row.index}>
+          <rect x="28" y={row.y} width="392" height="100" fill="var(--surface)" stroke="var(--border)" />
+          <rect x="28" y={row.y} width="3" height="100" fill="var(--fg)" />
+          <text
+            x="44"
+            y={row.y + 26}
+            fill="var(--fg-muted)"
+            fontSize="12"
+            fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+          >
+            {row.index}
+          </text>
+          <text x="72" y={row.y + 26} fill="var(--fg)" fontSize="15" fontWeight="600">
+            {row.title}
+          </text>
+          <text x="404" y={row.y + 28} fill="var(--fg)" fontSize="20" fontWeight="600" textAnchor="end">
+            {row.count}
+          </text>
+          {[0, 1, 2, 3, 4].map((edge) => (
+            <line
+              key={edge}
+              x1="44"
+              x2={300 - edge * 14}
+              y1={row.y + 46 + edge * 4}
+              y2={row.y + 46 + edge * 4}
+              stroke="var(--fg)"
+              strokeOpacity={0.45 - edge * 0.06}
+            />
+          ))}
+          <rect x="44" y={row.y + 70} width="128" height="20" fill="var(--fg)" />
+          <text x="108" y={row.y + 84} fill="var(--bg)" fontSize="11" fontWeight="500" textAnchor="middle">
+            Approve these {row.count}
+          </text>
+        </g>
+      ))}
+      <rect x="436" y="24" width="176" height="324" fill="var(--surface-strong)" stroke="var(--border)" />
+      <rect x="436" y="24" width="3" height="324" fill="var(--accent)" />
+      <text x="452" y="52" fill="var(--fg-muted)" fontSize="12" fontWeight="600">
+        Set aside
+      </text>
+      <text x="452" y="88" fill="var(--fg)" fontSize="14" fontWeight="600">
+        Erase the member roll
+      </text>
+      <text x="452" y="112" fill="var(--fg-muted)" fontSize="12">
+        The only copy
+      </text>
     </Frame>
   );
 }
