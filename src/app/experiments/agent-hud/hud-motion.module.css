@@ -1,0 +1,54 @@
+/* The limit share eases, and a waiting mark breathes. Reduced motion keeps both still. */
+
+.track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-strong);
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 600ms linear;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--fg-muted);
+}
+
+.dot[data-status="working"] {
+  background: var(--fg);
+}
+
+.dot[data-status="needs-you"] {
+  background: var(--accent);
+  animation: hud-wait 1.8s ease-in-out infinite;
+}
+
+@keyframes hud-wait {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+
+  .dot[data-status="needs-you"] {
+    animation: none;
+    opacity: 1;
+  }
+}

@@ -8,6 +8,7 @@ export const DEDICATED_PREVIEWS = [
   "translation-trust",
   "quiet-approvals",
   "silent-approvals",
+  "agent-hud",
   "knowledge-atlas",
   "keyword-tracker",
   "permission-rings",
