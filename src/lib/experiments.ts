@@ -72,6 +72,12 @@ export const experiments: Experiment[] = [
       "What does the interface look like when forty flows are waiting for a person instead of one, and a single decision covers every flow that would do the same thing?",
   },
   {
+    slug: "agent-hud",
+    title: "Agent HUD",
+    question:
+      "When several agents run at once, how do you see which one is waiting for you, and let it continue, without opening each one?",
+  },
+  {
     slug: "knowledge-atlas",
     title: "Knowledge Atlas",
     question:

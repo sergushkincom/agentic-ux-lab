@@ -10,6 +10,8 @@ State comments (`/experiments/state-comments`) pins a note to the step, the open
 
 Silent approvals (`/experiments/silent-approvals`) groups forty waiting flows by what a yes would do. One decision covers a group. Flows that do not fit are set aside.
 
+Agent HUD (`/experiments/agent-hud`) is a compact strip of fictional agents. Requests that wait for a person rise to the top. Approve or reply is one click, and that agent continues on the strip. The idea comes from https://github.com/jazzenchen/agent-hud-open (Apache-2.0). Do not copy that project's code.
+
 External experiments are registry rows with an `href`. They have no route in this repo.
 
 ## Working here

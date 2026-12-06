@@ -44,7 +44,17 @@ for (const slug of externalSlugs) {
 const internal = experiments.filter((experiment) => !experiment.href);
 assert.deepEqual(
   internal.map((experiment) => experiment.slug),
-  ["usage-widget", "translation-trust", "state-comments", "draft-review", "quiet-approvals", "absence-coverage", "sourced-answers", "silent-approvals"],
+  [
+    "usage-widget",
+    "translation-trust",
+    "state-comments",
+    "draft-review",
+    "quiet-approvals",
+    "absence-coverage",
+    "sourced-answers",
+    "silent-approvals",
+    "agent-hud",
+  ],
 );
 
 console.log("registry checks passed");
