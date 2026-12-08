@@ -4,6 +4,10 @@
 
 Route: `/experiments/silent-approvals`
 
+![Silent approvals: the slips for someone who would be told open, one flow is set aside, and Approve covers the seven that remain.](../../../../docs/silent-approvals.gif)
+
+*The slips open, one flow is set aside, and one yes covers the seven that remain.*
+
 ## The problem
 
 One paused step, waiting for a person, is an honest handoff. Forty of them, each with its own confirm, is a queue. People learn to click through, and the request for a decision becomes a gesture. The class of problem is to group the waiting work by what a yes would do, decide once for that group, and keep the ones that do not fit outside that decision.

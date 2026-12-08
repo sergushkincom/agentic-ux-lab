@@ -5,6 +5,10 @@ sentence that rests on a source from a confident guess, without reading every so
 
 Route: `/experiments/sourced-answers`
 
+![Sourced answers: opening the worked-out sentence shows the two passages it rests on, with the quoted words underlined, and the sum that makes €200.](../../../../docs/sourced-answers.gif)
+
+*The €200 line is worked out from two passages. Opening it shows both, and the sum.*
+
 ## What it is
 
 One answer, read sentence by sentence. Every sentence carries one of three marks: a

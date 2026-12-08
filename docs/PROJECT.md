@@ -10,25 +10,27 @@ A person who lands on the repo and needs to see the interaction, not only read a
 
 ## What runs in this repo
 
-Nine experiments are routes here. Usage widget and Translation trust are on the lab site and lead the README as a short GIF. State comments, Draft review, Quiet approvals, Absence coverage, Sourced answers, Silent approvals, and Agent HUD are routes here and have no README GIF yet.
+Nine experiments are routes here. Each one has a short README GIF of its main interaction, captured from the running app.
 
 | Experiment | Question | Live | README |
 | --- | --- | --- | --- |
 | 02 · Usage widget | When you're spending a finite allowance, what number do you actually need to see? | [Live](https://agentic-ux-lab.vercel.app/experiments/usage-widget) | `docs/usage-widget.gif` |
 | Translation trust | When a system rewrites what you say, how do you know what it changed? | [Live](https://agentic-ux-lab.vercel.app/experiments/translation-trust) | `docs/translation-trust.gif` |
-| State comments | When someone leaves feedback on a running prototype, how does the next person land on exactly the moment it was about: the step, the open picker and the screen width, not just the page? | Route `/experiments/state-comments` | — |
-| Draft review | When an assistant writes a draft for you, how do you review it in less time than writing it, change what matters, and still own the result? | Route `/experiments/draft-review` | — |
-| Quiet approvals | When many agent actions are waiting, how does a person approve by consequence, with the ones that do not fit pulled out? | Route `/experiments/quiet-approvals` | — |
-| Absence coverage | When an assistant covers for you for a week, what was it allowed to do, who decided, and what do you read first on Monday morning? | Route `/experiments/absence-coverage` | — |
-| Sourced answers | When an assistant answers from your documents, how do you tell a sentence that rests on a source from a confident guess, without reading every source? | Route `/experiments/sourced-answers` | — |
-| Silent approvals | What does the interface look like when forty flows are waiting for a person instead of one, and a single decision covers every flow that would do the same thing? | Route `/experiments/silent-approvals` | — |
-| Agent HUD | When several agents run at once, how do you see which one is waiting for you, and let it continue, without opening each one? | Route `/experiments/agent-hud` | — |
+| State comments | When someone leaves feedback on a running prototype, how does the next person land on exactly the moment it was about: the step, the open picker and the screen width, not just the page? | Route `/experiments/state-comments` | `docs/state-comments.gif` |
+| Draft review | When an assistant writes a draft for you, how do you review it in less time than writing it, change what matters, and still own the result? | Route `/experiments/draft-review` | `docs/draft-review.gif` |
+| Quiet approvals | When many agent actions are waiting, how does a person approve by consequence, with the ones that do not fit pulled out? | Route `/experiments/quiet-approvals` | `docs/quiet-approvals.gif` |
+| Absence coverage | When an assistant covers for you for a week, what was it allowed to do, who decided, and what do you read first on Monday morning? | Route `/experiments/absence-coverage` | `docs/absence-coverage.gif` |
+| Sourced answers | When an assistant answers from your documents, how do you tell a sentence that rests on a source from a confident guess, without reading every source? | Route `/experiments/sourced-answers` | `docs/sourced-answers.gif` |
+| Silent approvals | What does the interface look like when forty flows are waiting for a person instead of one, and a single decision covers every flow that would do the same thing? | Route `/experiments/silent-approvals` | `docs/silent-approvals.gif` |
+| Agent HUD | When several agents run at once, how do you see which one is waiting for you, and let it continue, without opening each one? | Route `/experiments/agent-hud` | `docs/agent-hud.gif` |
 
 Translation trust, State comments, Draft review, Quiet approvals, Absence coverage, Sourced answers, Silent approvals, and Agent HUD have no number. The source does not publish one. The Agent HUD strip takes its idea from [Agent HUD](https://github.com/jazzenchen/agent-hud-open) (Apache-2.0) and copies none of that code.
 
 The usage-widget GIF is the widget in use: effort goes from Medium to High, and the binding window flips from time left to time early. Right-click changes the size.
 
 The Translation trust GIF is the note a sender would send. Show original puts their words under the rewrite. Opening the softened line and choosing Restore puts "The parts will be late." back. The GIF is 960×1182, 8.4 seconds, about 210 KB. It was captured with Playwright from the running app.
+
+README GIFs were added for State comments, Draft review, Quiet approvals, Absence coverage, Sourced answers, Silent approvals, and Agent HUD. Each is the main interaction, captured the same way, at 960 px wide.
 
 The index also links experiments that live in other repos: Workflow canvas (01), Knowledge Atlas, Keyword Tracker, and Permission rings. Those are not routes in this app.
 
@@ -56,6 +58,7 @@ Shipped and live:
 
 - Usage widget, with the README GIF and the two stills under it.
 - Translation trust, with a live link in the experiments table and a README GIF beside the usage-widget GIF.
+- README GIFs for State comments, Draft review, Quiet approvals, Absence coverage, Sourced answers, Silent approvals, and Agent HUD.
 - Registry-driven index and experiment shell. The index is a card grid with a preview of each experiment.
 - Home cards lift on hover, and stay still when reduced motion is on.
 - A soft light wash behind the home grid. It is still when motion is reduced or WebGL is missing.
