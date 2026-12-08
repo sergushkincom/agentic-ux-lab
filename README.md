@@ -17,6 +17,34 @@ This repo is where those questions get built. One experiment at a time.
 
 *[Translation trust](https://agentic-ux-lab.vercel.app/experiments/translation-trust): the original stays one click away, and Restore puts "The parts will be late." back in the note.*
 
+![State comments: opening the note about the clipped picker puts the frame on step 2, the time picker open, at 360 px. The last time chip is cut off.](./docs/state-comments.gif)
+
+*State comments: opening that note puts the frame back on step 2, with the picker open, at 360 px. The last time chip is still cut off.*
+
+![Draft review: changing the date decision rewrites that sentence to "Yes, you will have the report on Friday 14 March."](./docs/draft-review.gif)
+
+*Draft review: changing the date rewrites that sentence. The draft now says the report goes out on Friday 14 March.*
+
+![Quiet approvals: the visible-to-others list opens, one action is pulled out, and Approve covers the seven that remain.](./docs/quiet-approvals.gif)
+
+*Quiet approvals: one button covers the group. Pulling an action out changes the number before the decision.*
+
+![Absence coverage: Friday turns off moving meetings, and Monday's report starts with what still waits, including the meetings that were turned off.](./docs/absence-coverage.gif)
+
+*Absence coverage: turn off moving meetings on Friday. Monday starts with what still waits, and says you turned that off.*
+
+![Sourced answers: opening the worked-out sentence shows the two passages it rests on, with the quoted words underlined, and the sum that makes €200.](./docs/sourced-answers.gif)
+
+*Sourced answers: the €200 line is worked out from two passages. Opening it shows both, and the sum.*
+
+![Silent approvals: the slips for someone who would be told open, one flow is set aside, and Approve covers the seven that remain.](./docs/silent-approvals.gif)
+
+*Silent approvals: the slips open, one flow is set aside, and one yes covers the seven that remain.*
+
+![Agent HUD: Quill is waiting at the top. Approve bay A sends Quill back to work, and Mote, still waiting, leads the strip.](./docs/agent-hud.gif)
+
+*Agent HUD: Quill is waiting, so Quill leads. Approve bay A, and Quill goes back to work on the strip.*
+
 ![A macOS desktop widget showing Opus will run out about 18 minutes before its limit resets](./preview.png)
 
 *The widget reports the window that runs out first, and says so in time — not percent.*

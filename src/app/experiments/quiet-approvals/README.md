@@ -4,6 +4,10 @@
 
 Route: `/experiments/quiet-approvals`
 
+![Quiet approvals: the visible-to-others list opens, one action is pulled out, and Approve covers the seven that remain.](../../../../docs/quiet-approvals.gif)
+
+*One button covers the group. Pulling an action out changes the number before the decision.*
+
 ## What it is
 
 Forty actions paused on a workshop desk. They are grouped by what an approval would do:

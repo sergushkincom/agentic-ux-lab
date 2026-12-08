@@ -5,6 +5,10 @@ who decided, and what do you read first on Monday morning?
 
 Route: `/experiments/absence-coverage`
 
+![Absence coverage: Friday turns off moving meetings, and Monday's report starts with what still waits, including the meetings that were turned off.](../../../../docs/absence-coverage.gif)
+
+*Turn off moving meetings on Friday. Monday starts with what still waits, and says you turned that off.*
+
 ## What it is
 
 Two screens around one week away. On Friday you set what the assistant may do in your

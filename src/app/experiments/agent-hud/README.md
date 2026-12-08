@@ -4,6 +4,10 @@
 
 Route: `/experiments/agent-hud`
 
+![Agent HUD: Quill is waiting at the top. Approve bay A sends Quill back to work, and Mote, still waiting, leads the strip.](../../../../docs/agent-hud.gif)
+
+*Quill is waiting, so Quill leads. Approve bay A, and Quill goes back to work on the strip.*
+
 ## What it is
 
 A compact strip of six agents on a workshop desk. Each row shows the name, what it is doing, how long it has been going, and how much of its limit is left. An agent that needs a person rises to the top. The one that has been waiting longest leads.

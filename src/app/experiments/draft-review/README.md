@@ -5,6 +5,10 @@ time than writing it, change what matters, and still own the result?
 
 Route: `/experiments/draft-review`
 
+![Draft review: changing the date decision rewrites that sentence to "Yes, you will have the report on Friday 14 March."](../../../../docs/draft-review.gif)
+
+*Changing the date rewrites that sentence. The draft now says the report goes out on Friday 14 March.*
+
 ## What it is
 
 A reply an assistant drafted, and the six decisions it made for you while writing it: the

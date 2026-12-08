@@ -4,6 +4,10 @@
 
 Route: `/experiments/state-comments`
 
+![State comments: opening the note about the clipped picker puts the frame on step 2, the time picker open, at 360 px. The last time chip is cut off.](../../../../docs/state-comments.gif)
+
+*Opening that note puts the frame back on step 2, with the picker open, at 360 px. The last time chip is still cut off.*
+
 ## What it is
 
 A small 3-step "Book a meeting" prototype with a side comments panel. Every comment stores
