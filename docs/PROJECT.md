@@ -10,7 +10,7 @@ A person who lands on the repo and needs to see the interaction, not only read a
 
 ## What runs in this repo
 
-Nine experiments are routes here. Each one has a short README GIF of its main interaction, captured from the running app.
+Ten experiments are routes here. All but Approval triage have a short README GIF of its main interaction, captured from the running app.
 
 | Experiment | Question | Live | README |
 | --- | --- | --- | --- |
@@ -23,8 +23,9 @@ Nine experiments are routes here. Each one has a short README GIF of its main in
 | Sourced answers | When an assistant answers from your documents, how do you tell a sentence that rests on a source from a confident guess, without reading every source? | Route `/experiments/sourced-answers` | `docs/sourced-answers.gif` |
 | Silent approvals | What does the interface look like when forty flows are waiting for a person instead of one, and a single decision covers every flow that would do the same thing? | Route `/experiments/silent-approvals` | `docs/silent-approvals.gif` |
 | Agent HUD | When several agents run at once, how do you see which one is waiting for you, and let it continue, without opening each one? | Route `/experiments/agent-hud` | `docs/agent-hud.gif` |
+| Approval triage | When forty agent runs wait for approval, which ones can share one yes, and which ones does a person still read one by one? | Route `/experiments/approval-triage` | — |
 
-Translation trust, State comments, Draft review, Quiet approvals, Absence coverage, Sourced answers, Silent approvals, and Agent HUD have no number. The source does not publish one. The Agent HUD strip takes its idea from [Agent HUD](https://github.com/jazzenchen/agent-hud-open) (Apache-2.0) and copies none of that code.
+Translation trust, State comments, Draft review, Quiet approvals, Absence coverage, Sourced answers, Silent approvals, Agent HUD, and Approval triage have no number. The source does not publish one. The Agent HUD strip takes its idea from [Agent HUD](https://github.com/jazzenchen/agent-hud-open) (Apache-2.0) and copies none of that code.
 
 The usage-widget GIF is the widget in use: effort goes from Medium to High, and the binding window flips from time left to time early. Right-click changes the size.
 
@@ -91,3 +92,5 @@ Each experiment README lists what that screen does not do. In short: no model ca
 - Owner: Denys Sergushkin. He merges.
 
 State comments: the prototype sits in a measured frame. Opening a note restores the step, the picker, and the width. A new comment opens into the list and a short highlight fades. The empty filter shows an icon, a line, and Show resolved. Reduced motion keeps the motion still.
+
+Approval triage is a route on this branch. Forty fake ERP runs are grouped by what a yes would decide and ranked by risk, then wait. One yes covers a group only when it is low risk, the same change every time, and reversible. The rest are read one by one, and each group says why. It is not on the lab site until this branch merges.
