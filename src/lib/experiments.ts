@@ -78,6 +78,12 @@ export const experiments: Experiment[] = [
       "When several agents run at once, how do you see which one is waiting for you, and let it continue, without opening each one?",
   },
   {
+    slug: "approval-triage",
+    title: "Approval triage",
+    question:
+      "When forty agent runs wait for approval, which ones can share one yes, and which ones does a person still read one by one?",
+  },
+  {
     slug: "knowledge-atlas",
     title: "Knowledge Atlas",
     question:
