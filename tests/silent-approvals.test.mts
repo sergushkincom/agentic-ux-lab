@@ -2,6 +2,11 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   FLOWS,
+  QUEUE_PROMPT,
+  clickThroughDigest,
+  misfits,
+  queueHeadline,
+  queueOrder,
   GROUP_ORDER,
   INITIAL_DESK,
   approveGroup,
@@ -137,5 +142,61 @@ describe("paper stack", () => {
     assert.ok(Math.abs(edgeVisibility(8.5, 8) - 0.5) < 1e-9);
     assert.equal(edgeScaleX(0), 0.62);
     assert.equal(edgeScaleX(1), 1);
+  });
+});
+
+describe("silent approvals, the same flows as a queue", () => {
+  it("orders the queue by arrival, all forty, numbered from 1", () => {
+    const rows = queueOrder(FLOWS);
+    assert.equal(rows.length, 40);
+    assert.equal(rows[0].item.id, "file-tally");
+    assert.deepEqual(
+      rows.map((row) => row.position),
+      Array.from({ length: 40 }, (_, index) => index + 1),
+    );
+    for (let i = 1; i < rows.length; i += 1) {
+      assert.ok(rows[i - 1].item.arrived < rows[i].item.arrived);
+    }
+    assert.equal(QUEUE_PROMPT, "Needs your confirmation");
+  });
+
+  it("finds the four flows the desk sets aside, in arrival order", () => {
+    assert.deepEqual(
+      misfits(FLOWS).map((row) => [row.item.id, row.position]),
+      [
+        ["refund-blank", 27],
+        ["email-members", 31],
+        ["erase-roll", 35],
+        ["auto-fees", 39],
+      ],
+    );
+  });
+
+  it("states the problem as plain counts", () => {
+    assert.equal(
+      queueHeadline(FLOWS),
+      "As a queue, this is 40 identical confirms. 4 of them should not share a yes. The first of those is 27th in line, after 26 yeses.",
+    );
+    const none = FLOWS.filter((item) => item.aside == null);
+    assert.equal(queueHeadline(none), "As a queue, this is 36 identical confirms.");
+  });
+
+  it("adds up what a yes on every card would do, with the same totals as the desk", () => {
+    const digest = clickThroughDigest(FLOWS);
+    assert.deepEqual(
+      digest.filter((line) => !line.misfit).map((line) => line.text),
+      [
+        "8 messages to people already in the reading room",
+        `10 payments, ${formatMoney(spendTotal(membersOf(FLOWS, INITIAL_DESK, "paid")))} together`,
+        "18 filing changes that can be undone",
+      ],
+    );
+    assert.equal(digest[1].text, "10 payments, $334 together");
+    const odd = digest.filter((line) => line.misfit);
+    assert.equal(odd.length, 4);
+    assert.equal(
+      odd[2].text,
+      "Erase the only copy of the member roll (35th in line). The record group can be undone. This removes the only copy.",
+    );
   });
 });

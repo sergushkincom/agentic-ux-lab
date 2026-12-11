@@ -18,9 +18,11 @@ One paused step, waiting for a person, is an honest handoff. Forty of them, each
 
 Forty flows on a reading-room desk. They are grouped by what a yes would do: someone would be told, money would move, then only the record changes. One button covers the group. Four flows are already set aside, because they do not share that consequence, and a person can set another one aside before deciding. Each slip still shows when it arrived. That time does not set the order.
 
+Above the desk, the same forty sit as a plain queue: arrival order, one identical "Needs your confirmation" card each. It starts closed, with one line of counts: forty confirms, four that should not share a yes, and the first of those is 27th in line, after 26 yeses. Opened, it first adds up what a yes on every card would do (eight messages, ten payments for $334, eighteen filing changes, and the four set-aside flows, each with its place in line and the reason the desk gives). Then it lists the forty. The queue is read only. Its Confirm marks are drawn, not buttons.
+
 The pile of slip-edges thins when a flow leaves the group. Opening the slips eases the list open. Both stay on the final state when reduced motion is on. Nothing is sent or spent.
 
-## Four decisions I'd defend
+## Five decisions I'd defend
 
 **1. The group is the decision.**
 Opening the slips is how you look. The only per-flow control inside a group is Set aside. There is no confirm on each flow.
@@ -34,9 +36,16 @@ Setting a flow aside changes that number before you decide. The four that start 
 **4. A yes stops on this screen.**
 The line names what the decision covered, and says nothing was sent or spent. Show the queue again puts the script back.
 
+**5. The problem stays on the page, and it cannot be used.**
+The arrival-order queue is shown so the desk has something to be measured against. Its totals come from the same data and rules as the desk, so the two cannot disagree. It has no confirm buttons, because a working one-by-one queue next to the desk would be the habit the desk is trying to break.
+
+## Keyboard
+
+Every control is a native button. Show the 40 as they arrived opens the queue; the list scrolls with the arrow keys once focused. Escape inside the queue closes it and returns focus to its button, without touching the desk. Escape with slips open closes them and returns focus to Show the slips. Reduced motion opens and closes both at once.
+
 ## Deliberately not built
 
-A model call · a confirm on every flow · real spend or send · accounts · a policy that learns from the decision · sorting the desk by arrival · real company names.
+A model call · a confirm on every flow · real spend or send · accounts · a policy that learns from the decision · sorting the desk by arrival (the queue above it is arrival order, read only) · risk levels and wait times, which [Approval triage](../approval-triage) covers · real company names.
 
 Each of those is a real feature. None of them is required to see whether one decision per consequence is enough, and whether the odd flows stay visible.
 
