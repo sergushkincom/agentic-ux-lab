@@ -30,7 +30,7 @@ whether the picker is open travel with the words, in the list and in the link.
 
 [DENYS: what I'd test next]
 
-## Four decisions I'd defend
+## Decisions I'd defend
 
 **1. The state is first-class, not metadata.**
 The panel shows each comment's state as a readable chip (`Step 2 · picker open · 360 px`)
@@ -54,9 +54,30 @@ Both stay still when reduced motion is on. The arrival and the empty state follo
 from [Plannotator](https://github.com/backnotprop/plannotator) (Apache-2.0). The code is written
 for this lab.
 
+**5. A link can point at one comment, not only at a frame.**
+`?step=2&picker=open&w=360&c=seed-picker-clip-360` opens the frame *and* selects that
+comment: a full accent ring, "In the link", and the list scrolls it into view. `?c=` alone is
+enough, because the comment's own state wins over the rest of the link. Copy link includes
+`c`. When you move the frame away from the comment's state, `c` leaves the URL, so a link never
+points at a comment while showing a different screen. Comments live in each browser's
+`localStorage`, so a link to a comment this browser doesn't have still opens the frame and says
+the note itself isn't saved here.
+
+**6. On a phone the comments are a bottom sheet, not a long scroll below the frame.**
+Below 880 px the panel becomes a bar at the bottom ("Comments · 2 open", or the linked
+comment's text). The bar opens a native `<dialog>` with `showModal()`: everything behind it is
+inert, focus lands on the "Comments" heading, Esc or a tap on the backdrop closes it and focus
+returns to the bar. Choosing a comment closes the sheet so you see the frame it restored. If the
+window grows past the breakpoint, the sheet closes and the side panel is back.
+
+The mobile sheet and the `?c=` link are ported from an earlier prototype of this experiment.
+Its keyboard month calendar was left out on purpose: this flow's step 2 asks only for a
+time, and a date would add a fourth dimension to every comment and link without making
+the clipped-picker note any truer.
+
 ## Deliberately not built
 
-Real multi-user sync · a snapshot of the chosen person and time stored with the comment ·
+A date picker · real multi-user sync · a snapshot of the chosen person and time stored with the comment ·
 turning a resolved comment into a test · auth · backend storage · design review threads ·
 notifications · automated screenshot capture.
 
