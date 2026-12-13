@@ -88,7 +88,7 @@ export const experiments: Experiment[] = [
     title: "Knowledge Atlas",
     question:
       "What if the way an AI sorted your notes were something you could see, question and overrule, and the AI then left your correction alone?",
-    href: "https://knowledge-atlas.pages.dev",
+    href: "https://knowledge-atlas-abj.pages.dev",
   },
   {
     slug: "keyword-tracker",
@@ -96,7 +96,7 @@ export const experiments: Experiment[] = [
     // The keyword-tracker README has no "The question" line. This is that repo's description.
     question:
       "A keyword rank tracker where the table is the chart — a clickable prototype in React and TypeScript.",
-    href: "https://keyword-tracker.pages.dev",
+    href: "https://keyword-tracker-b3d.pages.dev",
   },
   {
     slug: "permission-rings",

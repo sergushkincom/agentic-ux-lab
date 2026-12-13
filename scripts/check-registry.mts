@@ -27,8 +27,8 @@ assert.equal(usage.href, undefined);
 assert.equal(experimentHref(usage), "/experiments/usage-widget");
 assert.equal(getExperiment("usage-widget")?.slug, "usage-widget");
 
-assert.equal(bySlug("knowledge-atlas").href, "https://knowledge-atlas.pages.dev");
-assert.equal(bySlug("keyword-tracker").href, "https://keyword-tracker.pages.dev");
+assert.equal(bySlug("knowledge-atlas").href, "https://knowledge-atlas-abj.pages.dev");
+assert.equal(bySlug("keyword-tracker").href, "https://keyword-tracker-b3d.pages.dev");
 assert.equal(bySlug("permission-rings").href, "https://permission-rings.vercel.app");
 
 for (const slug of externalSlugs) {
