@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE_ORIGIN } from "@/lib/site";
 
 /**
  * Link preview for the whole site (every route inherits it).
@@ -13,6 +14,7 @@ const accent = "#0066cc";
 export const alt = "Agentic UX Lab — interaction problems in AI and enterprise software, built rather than described.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const dynamic = "force-static";
 
 const padX = 96;
 const padY = 84;
@@ -62,7 +64,7 @@ export default function Image() {
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 24, fontWeight: 700, color: muted }}>
-          agentic-ux-lab.vercel.app
+          {new URL(SITE_ORIGIN).host}
         </div>
       </div>
     ),

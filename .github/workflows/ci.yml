@@ -56,6 +56,9 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Static export guard
+        run: npm run check:static
+
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 

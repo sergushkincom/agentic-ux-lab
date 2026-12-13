@@ -13,9 +13,9 @@ This repo is where those questions get built. One experiment at a time.
 
 *Effort is a lever: Medium → High flips Opus from "44m left" to "5m early". Right-click switches the size, as on a real widget.*
 
-[![Translation trust: the rewrite marks a softened line, a left-out cause, and an unsure sentence. Show original, open the softened line, and Restore puts "The parts will be late." back.](./docs/translation-trust.gif)](https://agentic-ux-lab.vercel.app/experiments/translation-trust)
+[![Translation trust: the rewrite marks a softened line, a left-out cause, and an unsure sentence. Show original, open the softened line, and Restore puts "The parts will be late." back.](./docs/translation-trust.gif)](https://agentic-ux-lab.pages.dev/experiments/translation-trust)
 
-*[Translation trust](https://agentic-ux-lab.vercel.app/experiments/translation-trust): the original stays one click away, and Restore puts "The parts will be late." back in the note.*
+*[Translation trust](https://agentic-ux-lab.pages.dev/experiments/translation-trust): the original stays one click away, and Restore puts "The parts will be late." back in the note.*
 
 ![State comments: opening the note about the clipped picker puts the frame on step 2, the time picker open, at 360 px. The last time chip is cut off.](./docs/state-comments.gif)
 
@@ -57,9 +57,9 @@ This repo is where those questions get built. One experiment at a time.
 
 | # | Experiment | The question it answers | Demo |
 |---|------------|-------------------------|------|
-| 01 | Workflow canvas | What does an interface look like when a system is honest about not knowing, and hands the decision back to a person? | [Live →](https://denys-workflow-canvas.vercel.app/experiments/workflow-canvas) |
-| 02 | [Usage widget](src/app/experiments/usage-widget) | When you're spending a finite allowance, what number do you actually need to see? | [Live →](https://agentic-ux-lab.vercel.app/experiments/usage-widget) |
-| | [Translation trust](src/app/experiments/translation-trust) | When a system rewrites what you say, how do you know what it changed? | [Live →](https://agentic-ux-lab.vercel.app/experiments/translation-trust) |
+| 01 | Workflow canvas | What does an interface look like when a system is honest about not knowing, and hands the decision back to a person? | [Live →](https://workflow-canvas.pages.dev/experiments/workflow-canvas) |
+| 02 | [Usage widget](src/app/experiments/usage-widget) | When you're spending a finite allowance, what number do you actually need to see? | [Live →](https://agentic-ux-lab.pages.dev/experiments/usage-widget) |
+| | [Translation trust](src/app/experiments/translation-trust) | When a system rewrites what you say, how do you know what it changed? | [Live →](https://agentic-ux-lab.pages.dev/experiments/translation-trust) |
 | | [State comments](src/app/experiments/state-comments) | When someone leaves feedback on a running prototype, how does the next person land on exactly the moment it was about: the step, the open picker and the screen width, not just the page? | Route `/experiments/state-comments` |
 | | [Draft review](src/app/experiments/draft-review) | When an assistant writes a draft for you, how do you review it in less time than writing it, change what matters, and still own the result? | Route `/experiments/draft-review` |
 | | [Quiet approvals](src/app/experiments/quiet-approvals) | When many agent actions are waiting, how does a person approve by consequence, with the ones that do not fit pulled out? | Route `/experiments/quiet-approvals` |
@@ -68,8 +68,8 @@ This repo is where those questions get built. One experiment at a time.
 | | [Silent approvals](src/app/experiments/silent-approvals) | What does the interface look like when forty flows are waiting for a person instead of one, and a single decision covers every flow that would do the same thing? | Route `/experiments/silent-approvals` |
 | | [Agent HUD](src/app/experiments/agent-hud) | When several agents run at once, how do you see which one is waiting for you, and let it continue, without opening each one? | Route `/experiments/agent-hud` |
 | | [Approval triage](src/app/experiments/approval-triage) | When forty agent runs wait for approval, which ones can share one yes, and which ones does a person still read one by one? | Route `/experiments/approval-triage` |
-| | Knowledge Atlas | What if the way an AI sorted your notes were something you could see, question and overrule, and the AI then left your correction alone? | [Live →](https://denys-knowledge-atlas.vercel.app) |
-| | Keyword Tracker | A keyword rank tracker where the table is the chart — a clickable prototype in React and TypeScript. | [Live →](https://denys-keyword-tracker.vercel.app) |
+| | Knowledge Atlas | What if the way an AI sorted your notes were something you could see, question and overrule, and the AI then left your correction alone? | [Live →](https://knowledge-atlas-abj.pages.dev) |
+| | Keyword Tracker | A keyword rank tracker where the table is the chart — a clickable prototype in React and TypeScript. | [Live →](https://keyword-tracker-b3d.pages.dev) |
 | | Permission rings | When a scheduling agent can take other people's time, how does a person say how far it may go — without a settings page nobody reads, and without turning every booking into a request? | [Live →](https://permission-rings.vercel.app) |
 
 ## Stack
@@ -91,11 +91,13 @@ npm run check:translation
 npm test
 npm run lint
 npm run build
+npm run check:static
 npm run test:smoke
 ```
 
 `npm run test:smoke` is a Playwright pass over the site index and every internal
-experiment route. Run `npm run build` first; it uses that production build.
+experiment route. Run `npm run build` first. Smoke serves the static `out`
+directory. `npm run check:static` fails if that output is not a plain static export.
 
 ## What this is not
 

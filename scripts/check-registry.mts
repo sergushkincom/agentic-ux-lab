@@ -18,7 +18,7 @@ const workflow = bySlug("workflow-canvas");
 const usage = bySlug("usage-widget");
 
 assert.equal(workflow.number, "01");
-assert.equal(workflow.href, "https://denys-workflow-canvas.vercel.app/experiments/workflow-canvas");
+assert.equal(workflow.href, "https://workflow-canvas.pages.dev/experiments/workflow-canvas");
 assert.equal(experimentHref(workflow), workflow.href);
 assert.equal(getExperiment("workflow-canvas"), undefined);
 
@@ -27,8 +27,8 @@ assert.equal(usage.href, undefined);
 assert.equal(experimentHref(usage), "/experiments/usage-widget");
 assert.equal(getExperiment("usage-widget")?.slug, "usage-widget");
 
-assert.equal(bySlug("knowledge-atlas").href, "https://denys-knowledge-atlas.vercel.app");
-assert.equal(bySlug("keyword-tracker").href, "https://denys-keyword-tracker.vercel.app");
+assert.equal(bySlug("knowledge-atlas").href, "https://knowledge-atlas-abj.pages.dev");
+assert.equal(bySlug("keyword-tracker").href, "https://keyword-tracker-b3d.pages.dev");
 assert.equal(bySlug("permission-rings").href, "https://permission-rings.vercel.app");
 
 for (const slug of externalSlugs) {

@@ -48,7 +48,7 @@ npm run test:smoke # Playwright smoke of / and internal experiment routes (after
 
 GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, `npm run typecheck`,
 `npm run check:registry`, `npm run check:translation`, `npm test`, `npm run lint`,
-`npm run build`, and `npm run test:smoke` on the Node version in `.nvmrc` (22)
+`npm run build`, `npm run check:static`, and `npm run test:smoke` on the Node version in `.nvmrc` (22)
 for pull requests and pushes to `main`.
 
 `npm test` uses Node's built-in test runner (`node:test`) for the usage-widget formatters,
@@ -56,8 +56,10 @@ the pure simulation step, the draft-review rules, the absence-coverage plan and 
 the widget to switch size (small/medium/large) and scenario.
 
 Stack: Next.js 15 (App Router), React 19, TypeScript (strict), Tailwind CSS v4 via
-`@tailwindcss/postcss`. Path alias `@/*` → `src/*`. Deployed on Vercel
-(agentic-ux-lab.vercel.app).
+`@tailwindcss/postcss`. Path alias `@/*` → `src/*`. Hosted on Cloudflare Pages
+as a static export (`output: 'export'`, build `npm run build`, output `out`) at
+https://agentic-ux-lab.pages.dev. The old https://agentic-ux-lab.vercel.app
+deployment stays up. No server runtime and no Pages Functions.
 
 ## Layout conventions
 

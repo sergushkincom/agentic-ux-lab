@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SITE_ORIGIN } from "@/lib/site";
 import "./globals.css";
 
 const siteTitle = "Agentic UX Lab";
@@ -8,11 +9,14 @@ const siteDescription =
 
 export const metadata: Metadata = {
   // Makes the Open Graph image URL absolute, which link previews require.
-  metadataBase: new URL("https://agentic-ux-lab.vercel.app"),
+  // `./` is resolved against each page, so canonical and og:url follow the route.
+  metadataBase: new URL(SITE_ORIGIN),
+  alternates: { canonical: "./" },
   title: siteTitle,
   description: siteDescription,
   openGraph: {
     type: "website",
+    url: "./",
     siteName: siteTitle,
     title: siteTitle,
     description: siteDescription,
