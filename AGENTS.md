@@ -16,11 +16,15 @@ Approval triage (`/experiments/approval-triage`) ranks forty fake ERP runs by ri
 
 External experiments are registry rows with an `href`. They have no route in this repo.
 
+## Hosting
+
+Cloudflare Pages at https://agentic-ux-lab.pages.dev. Static export only (`output: 'export'`). Build command `npm run build`, output directory `out`. The old https://agentic-ux-lab.vercel.app deployment stays up for now. No server code: no API routes, no middleware, no server actions, no Pages Functions, no `_worker.js`.
+
 ## Working here
 
 - Keep each experiment inside its own folder. Do not widen it past its README.
 - Fake names only. No real people, no real companies, no secrets.
 - Keyboard access, visible focus, and `prefers-reduced-motion` (instant or final state).
-- After a change, run `npm run build` and fix it until it passes. CI also runs typecheck, `check:registry`, `check:translation`, unit tests, lint, and Playwright smoke.
+- After a change, run `npm run build` and fix it until it passes. CI also runs typecheck, `check:registry`, `check:translation`, unit tests, lint, the static export guard, and Playwright smoke.
 
 The owner reviews and merges. Do not push to `main`.

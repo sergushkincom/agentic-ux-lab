@@ -20,7 +20,7 @@ export const experiments: Experiment[] = [
     title: "Workflow canvas",
     question:
       "What does an interface look like when a system is honest about not knowing, and hands the decision back to a person?",
-    href: "https://denys-workflow-canvas.vercel.app/experiments/workflow-canvas",
+    href: "https://workflow-canvas.pages.dev/experiments/workflow-canvas",
   },
   {
     slug: "usage-widget",
@@ -88,7 +88,7 @@ export const experiments: Experiment[] = [
     title: "Knowledge Atlas",
     question:
       "What if the way an AI sorted your notes were something you could see, question and overrule, and the AI then left your correction alone?",
-    href: "https://denys-knowledge-atlas.vercel.app",
+    href: "https://knowledge-atlas.pages.dev",
   },
   {
     slug: "keyword-tracker",
@@ -96,7 +96,7 @@ export const experiments: Experiment[] = [
     // The keyword-tracker README has no "The question" line. This is that repo's description.
     question:
       "A keyword rank tracker where the table is the chart — a clickable prototype in React and TypeScript.",
-    href: "https://denys-keyword-tracker.vercel.app",
+    href: "https://keyword-tracker.pages.dev",
   },
   {
     slug: "permission-rings",

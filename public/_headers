@@ -1,0 +1,12 @@
+# Static files only. The portfolio embeds these experiments in iframes,
+# so framing stays open. Do not set X-Frame-Options (DENY or SAMEORIGIN
+# would block that). HSTS matches the header the previous host sent.
+/*
+  Content-Security-Policy: frame-ancestors *
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Next writes this file with no extension. Crawlers need an image type.
+/opengraph-image
+  Content-Type: image/png
