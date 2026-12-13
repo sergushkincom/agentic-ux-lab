@@ -65,12 +65,37 @@ export function parseStateFromSearch(search: string | URLSearchParams): Prototyp
   });
 }
 
-export function serializeStateToSearch(state: PrototypeState): string {
+/**
+ * `c` names the comment a link points at. Comment ids are short and URL-safe
+ * (seeded slugs or `crypto.randomUUID()`), so anything else is ignored.
+ */
+const COMMENT_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
+
+export function isCommentId(value: string): boolean {
+  return COMMENT_ID_PATTERN.test(value);
+}
+
+export function parseCommentIdFromSearch(search: string | URLSearchParams): string | null {
+  const params =
+    typeof search === "string"
+      ? new URLSearchParams(search.startsWith("?") ? search.slice(1) : search)
+      : search;
+  const value = params.get("c") ?? "";
+  return isCommentId(value) ? value : null;
+}
+
+export function serializeStateToSearch(
+  state: PrototypeState,
+  commentId: string | null = null,
+): string {
   const normalized = normalizeState(state);
   const params = new URLSearchParams();
   params.set("step", String(normalized.step));
   params.set("picker", normalized.picker);
   params.set("w", String(normalized.width));
+  if (commentId && isCommentId(commentId)) {
+    params.set("c", commentId);
+  }
   return params.toString();
 }
 
