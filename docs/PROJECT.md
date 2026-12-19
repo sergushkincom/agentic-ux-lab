@@ -54,7 +54,7 @@ npm run check:static
 npm run test:smoke
 ```
 
-`npm run test:smoke` is Playwright over the index and every internal experiment route. Run `npm run build` first. Smoke serves the static `out` directory. `npm run check:static` fails if that output contains `functions/` or `_worker.js`, or if `next.config` drops `output: 'export'`. CI is `.github/workflows/ci.yml`, on pull requests and pushes to `main`.
+`npm run test:smoke` is Playwright over the index and every internal experiment route. Run `npm run build` first. Smoke serves the static `out` directory. `npm run check:static` fails if that output contains `functions/` or `_worker.js`, or if `next.config` drops `output: 'export'`. CI is `.github/workflows/ci.yml`, on pull requests and pushes to `main`. A separate `cost-guard` workflow fails the pull request if `middleware.ts` or `proxy.ts` appears, if a route sets `force-dynamic`, or if image optimization is left on.
 
 ## Status
 
@@ -89,7 +89,7 @@ Each experiment README lists what that screen does not do. In short: no model ca
 
 ## Rules
 
-- MIT license (`LICENSE`, copyright 2026 sergushkin.com).
+- MIT license (`LICENSE`, copyright 2026 sergushkin.dev).
 - Fake data only. Do not add real company names or real people.
 - One experiment answers one question. Do not widen a screen past its README.
 - Owner: Denys Sergushkin. He merges.
