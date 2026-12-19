@@ -49,7 +49,8 @@ npm run test:smoke # Playwright smoke of / and internal experiment routes (after
 GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, `npm run typecheck`,
 `npm run check:registry`, `npm run check:translation`, `npm test`, `npm run lint`,
 `npm run build`, `npm run check:static`, and `npm run test:smoke` on the Node version in `.nvmrc` (22)
-for pull requests and pushes to `main`.
+for pull requests and pushes to `main`. A separate `cost-guard` workflow fails the
+pull request if middleware, `force-dynamic`, or image optimization appears.
 
 `npm test` uses Node's built-in test runner (`node:test`) for the usage-widget formatters,
 the pure simulation step, the draft-review rules, the absence-coverage plan and Monday report, the sourced-answers grounding rules, the silent-approvals grouping, the agent-hud strip, and the approval-triage rules. Also verify UI changes by running the dev server; right-click

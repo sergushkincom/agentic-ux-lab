@@ -99,6 +99,10 @@ npm run test:smoke
 experiment route. Run `npm run build` first. Smoke serves the static `out`
 directory. `npm run check:static` fails if that output is not a plain static export.
 
+A separate `cost-guard` workflow (`.github/workflows/cost-guard.yml`) fails the
+pull request if `middleware.ts` or `proxy.ts` appears, if a route sets
+`force-dynamic`, or if image optimization is left on.
+
 ## What this is not
 
 Production code. Each experiment is scoped to one question and deliberately stops at
@@ -110,4 +114,4 @@ README.
 Denys Sergushkin — Principal Product Designer, 14 years in ERP and AI-enabled B2B
 software.
 
-[sergushkin.com](https://sergushkin.com) · [LinkedIn](https://linkedin.com/in/sergushkincom) · [Dribbble](https://dribbble.com/sergushkincom)
+[sergushkin.dev](https://sergushkin.dev) · [LinkedIn](https://linkedin.com/in/sergushkincom) · [Dribbble](https://dribbble.com/sergushkincom)

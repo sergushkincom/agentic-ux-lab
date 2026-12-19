@@ -25,6 +25,6 @@ Cloudflare Pages at https://agentic-ux-lab.pages.dev. Static export only (`outpu
 - Keep each experiment inside its own folder. Do not widen it past its README.
 - Fake names only. No real people, no real companies, no secrets.
 - Keyboard access, visible focus, and `prefers-reduced-motion` (instant or final state).
-- After a change, run `npm run build` and fix it until it passes. CI also runs typecheck, `check:registry`, `check:translation`, unit tests, lint, the static export guard, and Playwright smoke.
+- After a change, run `npm run build` and fix it until it passes. CI also runs typecheck, `check:registry`, `check:translation`, unit tests, lint, the static export guard, and Playwright smoke. A separate `cost-guard` workflow fails the pull request if middleware, `force-dynamic`, or image optimization appears.
 
 The owner reviews and merges. Do not push to `main`.
