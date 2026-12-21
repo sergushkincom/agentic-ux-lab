@@ -60,11 +60,163 @@
   margin-top: 0.6rem;
 }
 
-.tallyBlock {
+.progress {
+  margin-top: 1.1rem;
+}
+
+.progressHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.progressLine {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.bar {
+  display: flex;
+  height: 0.55rem;
+  margin-top: 0.45rem;
+  overflow: hidden;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+}
+
+.seg {
+  position: relative;
+  min-width: 0;
+  background: color-mix(in srgb, var(--risk-low) 22%, var(--surface-strong));
+}
+
+.seg[data-risk="high"] {
+  background: color-mix(in srgb, var(--risk-high) 22%, var(--surface-strong));
+}
+
+.seg[data-risk="medium"] {
+  background: color-mix(in srgb, var(--risk-medium) 22%, var(--surface-strong));
+}
+
+.seg + .seg {
+  border-left: 1px solid var(--bg);
+}
+
+.segFill {
+  display: block;
+  height: 100%;
+  background: var(--risk-low);
+}
+
+.seg[data-risk="high"] .segFill {
+  background: var(--risk-high);
+}
+
+.seg[data-risk="medium"] .segFill {
+  background: var(--risk-medium);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legendItem[data-risk="high"] .riskMark {
+  background: var(--risk-high);
+}
+
+.legendItem[data-risk="medium"] .riskMark {
+  background: var(--risk-medium);
+  border-radius: 50%;
+}
+
+.legendItem[data-risk="low"] .riskMark {
+  background: var(--risk-low);
+  border-radius: 1px;
+  transform: scale(0.8);
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.filterButton {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.85rem;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: none;
+  color: var(--fg-muted);
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.filterButton:last-child {
+  border-right: 0;
+}
+
+.filterButton[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 560;
+}
+
+.filterCount {
+  font-variant-numeric: tabular-nums;
+}
+
+.tallyBlock,
+.complete {
   margin-top: 1.1rem;
   padding: 0.85rem 1rem;
   background: var(--surface);
   border: 1px solid var(--border);
+}
+
+.complete {
+  scroll-margin: 4rem;
+}
+
+.completeTitle {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.empty {
+  margin: 0.85rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--fg-muted);
 }
 
 .tally {
@@ -237,7 +389,46 @@
 
 .run[data-verdict="approved"],
 .run[data-verdict="rejected"] {
-  opacity: 0.78;
+  padding-top: 0.35rem;
+  padding-bottom: 0.15rem;
+}
+
+.fold {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.fold[data-open="false"] {
+  grid-template-rows: 0fr;
+  pointer-events: none;
+}
+
+.fold.motion {
+  transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.collapsed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  min-height: 2.5rem;
+  padding: 0.15rem 0;
+}
+
+.collapsedLine {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  scroll-margin: 4rem;
+}
+
+.group[data-done="true"] {
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
 }
 
 .runTitle {
@@ -307,7 +498,7 @@
   padding-bottom: 0.4rem;
 }
 
-.group > .actions {
+.group > .fold .actions {
   margin-top: 0.8rem;
   padding-top: 0.8rem;
   border-top: 1px solid var(--border);
@@ -431,7 +622,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .motion {
+  .motion,
+  .fold.motion {
     transition: none;
   }
 }
