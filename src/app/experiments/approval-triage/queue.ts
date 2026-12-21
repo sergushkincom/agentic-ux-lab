@@ -59,6 +59,16 @@ export type QueueState = {
   verdicts: Readonly<Record<string, Verdict>>;
 };
 
+export type QueueFilter = "remaining" | "decided" | "all";
+
+export const QUEUE_FILTERS: readonly QueueFilter[] = ["remaining", "decided", "all"];
+
+export const FILTER_LABEL: Record<QueueFilter, string> = {
+  remaining: "Remaining",
+  decided: "Decided",
+  all: "All",
+};
+
 export const INITIAL_QUEUE: QueueState = { verdicts: {} };
 
 /** The page does not run a clock. Every wait is counted to this moment. */
@@ -499,6 +509,99 @@ export function waiting(runs: readonly Run[], state: QueueState): Run[] {
   return runs.filter((run) => !state.verdicts[run.id]);
 }
 
+export function decidedRuns(runs: readonly Run[], state: QueueState): Run[] {
+  return runs.filter((run) => Boolean(state.verdicts[run.id]));
+}
+
+export function undo(state: QueueState, id: string): QueueState {
+  if (!state.verdicts[id]) return state;
+  const verdicts = { ...state.verdicts };
+  delete verdicts[id];
+  return { verdicts };
+}
+
+/** Puts every run in a shared group back to waiting. */
+export function undoShared(runs: readonly Run[], state: QueueState, id: DecisionId): QueueState {
+  const members = runs.filter((run) => run.decision === id);
+  if (members.every((run) => !state.verdicts[run.id])) return state;
+  const verdicts = { ...state.verdicts };
+  for (const run of members) delete verdicts[run.id];
+  return { verdicts };
+}
+
+export type RiskTally = {
+  risk: Risk;
+  decided: number;
+  remaining: number;
+  total: number;
+};
+
+export function riskOf(run: Run): Risk {
+  return decisionOf(run.decision).risk;
+}
+
+export function riskBreakdown(
+  runs: readonly Run[],
+  state: QueueState,
+): RiskTally[] {
+  const risks: Risk[] = ["high", "medium", "low"];
+  return risks.map((risk) => {
+    const members = runs.filter((run) => riskOf(run) === risk);
+    const decided = members.filter((run) => state.verdicts[run.id]).length;
+    return { risk, decided, remaining: members.length - decided, total: members.length };
+  });
+}
+
+export function filterCount(
+  runs: readonly Run[],
+  state: QueueState,
+  filter: QueueFilter,
+): number {
+  if (filter === "all") return runs.length;
+  if (filter === "remaining") return waiting(runs, state).length;
+  return decidedRuns(runs, state).length;
+}
+
+export function runMatchesFilter(
+  state: QueueState,
+  id: string,
+  filter: QueueFilter,
+): boolean {
+  const decided = Boolean(state.verdicts[id]);
+  if (filter === "all") return true;
+  if (filter === "remaining") return !decided;
+  return decided;
+}
+
+/** One click per run, as if nothing could share a yes. */
+export function clicksAlone(runs: readonly Run[]): number {
+  return runs.length;
+}
+
+/**
+ * Clicks this queue actually needs: one per single run, and one yes for each
+ * shared group. A finished queue of forty takes seventeen.
+ */
+export function clicksUsed(
+  decisions: readonly Decision[],
+  runs: readonly Run[],
+  state: QueueState,
+): number {
+  const singles = singleRunOrder(decisions, runs).filter((run) => state.verdicts[run.id]).length;
+  const shared = sharedDecisions(decisions, runs).filter((decision) =>
+    runsOf(runs, decision.id).every((run) => Boolean(state.verdicts[run.id])),
+  ).length;
+  return singles + shared;
+}
+
+export function clicksSaved(
+  decisions: readonly Decision[],
+  runs: readonly Run[],
+  state: QueueState,
+): number {
+  return clicksAlone(runs) - clicksUsed(decisions, runs, state);
+}
+
 /* ── Copy ──────────────────────────────────────────────────────────── */
 
 function plural(count: number, one: string, many: string): string {
@@ -601,6 +704,70 @@ export function previewLabel(count: number, open: boolean): string {
   return `${open ? "Hide" : "Show"} the ${count} changes`;
 }
 
+export function progressLine(runs: readonly Run[], state: QueueState): string {
+  const done = decidedRuns(runs, state).length;
+  const left = runs.length - done;
+  if (done === 0) return `0 of ${runs.length} decided. ${left} remaining.`;
+  if (left === 0) return `All ${runs.length} decided.`;
+  return `${done} of ${runs.length} decided. ${left} remaining.`;
+}
+
+export function riskBreakdownLine(tallies: readonly RiskTally[]): string {
+  return `${tallies
+    .map((tally) => `${RISK_LABEL[tally.risk]} ${tally.decided} of ${tally.total}`)
+    .join(". ")}.`;
+}
+
+export function progressName(runs: readonly Run[], state: QueueState): string {
+  return `${progressLine(runs, state)} ${riskBreakdownLine(riskBreakdown(runs, state))}`;
+}
+
+export function completionLine(
+  decisions: readonly Decision[],
+  runs: readonly Run[],
+  state: QueueState,
+): string {
+  const alone = clicksAlone(runs);
+  const used = clicksUsed(decisions, runs, state);
+  const saved = alone - used;
+  return `All ${runs.length} runs are decided. Deciding each run alone would take ${alone} clicks. This queue took ${used}. Batch approval saved ${saved} clicks.`;
+}
+
+export function collapsedRunLine(run: Run, verdict: Verdict): string {
+  const word = verdict === "approved" ? "Approved" : "Rejected";
+  return `${word} · ${run.title}`;
+}
+
+export function undoRunName(run: Run): string {
+  return `Undo: ${run.title}`;
+}
+
+export function undoSharedName(decision: Decision): string {
+  return `Undo: ${decision.label}`;
+}
+
+export function emptyFilterLine(filter: QueueFilter, section: "single" | "shared"): string {
+  if (filter === "decided") {
+    return section === "single"
+      ? "No one-by-one runs are decided yet."
+      : "No shared decisions are decided yet.";
+  }
+  if (filter === "remaining") {
+    return section === "single"
+      ? "No one-by-one runs are remaining."
+      : "No shared decisions are remaining.";
+  }
+  return "No runs in this view.";
+}
+
+export function undoRunNote(run: Run): string {
+  return `${run.title} is waiting again.`;
+}
+
+export function undoSharedNote(decision: Decision): string {
+  return `${decision.label} is waiting again.`;
+}
+
 export function sharedTotalLine(decision: Decision, runs: readonly Run[]): string | null {
   const total = totalAmount(runs);
   if (total === 0) return null;
@@ -614,8 +781,12 @@ export function sharedTotalLine(decision: Decision, runs: readonly Run[]): strin
 
 export const runApproveId = (id: string) => `triage-approve-${id}`;
 export const runSettledId = (id: string) => `triage-settled-${id}`;
+export const runUndoId = (id: string) => `triage-undo-${id}`;
 export const sharedApproveId = (id: DecisionId) => `triage-shared-${id}`;
 export const sharedSettledId = (id: DecisionId) => `triage-shared-settled-${id}`;
+export const sharedUndoId = (id: DecisionId) => `triage-shared-undo-${id}`;
 export const previewId = (id: DecisionId) => `triage-preview-${id}`;
 export const previewButtonId = (id: DecisionId) => `triage-preview-button-${id}`;
 export const groupHeadingId = (id: DecisionId) => `triage-group-${id}`;
+export const completionId = "triage-complete";
+export const filterButtonId = (filter: QueueFilter) => `triage-filter-${filter}`;

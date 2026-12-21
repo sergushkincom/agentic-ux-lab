@@ -12,7 +12,7 @@ Silent approvals (`/experiments/silent-approvals`) groups forty waiting flows by
 
 Agent HUD (`/experiments/agent-hud`) is a compact strip of fictional agents. Requests that wait for a person rise to the top. Approve or reply is one click, and that agent continues on the strip. The idea comes from https://github.com/jazzenchen/agent-hud-open (Apache-2.0). Do not copy that project's code.
 
-Approval triage (`/experiments/approval-triage`) ranks forty fake ERP runs by risk, then wait. One yes covers a group only when it is low risk, identical and reversible. The rest are read one by one, with the reason.
+Approval triage (`/experiments/approval-triage`) ranks forty fake ERP runs by risk, then wait. One yes covers a group only when it is low risk, identical and reversible. The rest are read one by one, with the reason. A progress bar, a Remaining / Decided / All filter, collapsed decided rows with Undo, and a finish line that counts clicks saved sit on the same page.
 
 External experiments are registry rows with an `href`. They have no route in this repo.
 

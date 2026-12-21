@@ -6,14 +6,23 @@ import {
   RUNS,
   approveShared,
   canShareOneYes,
+  clicksAlone,
+  clicksSaved,
+  clicksUsed,
+  completionLine,
   decide,
+  filterCount,
   formatWait,
+  progressLine,
   rankedDecisions,
+  riskBreakdown,
   runsOf,
   sharedDecisions,
   singleDecisions,
   singleRunOrder,
   summaryLine,
+  undo,
+  undoShared,
   waitLine,
 } from "../src/app/experiments/approval-triage/queue.ts";
 
@@ -83,5 +92,50 @@ describe("approval triage queue", () => {
     assert.equal(formatWait(190), "3 hours 10 minutes");
     assert.equal(formatWait(1440), "1 day");
     assert.equal(formatWait(3100), "2 days 3 hours");
+  });
+
+  it("counts decided and remaining by risk, and undo puts a run back", () => {
+    assert.deepEqual(
+      riskBreakdown(RUNS, INITIAL_QUEUE).map((tally) => [tally.risk, tally.total]),
+      [
+        ["high", 5],
+        ["medium", 9],
+        ["low", 26],
+      ],
+    );
+    assert.equal(progressLine(RUNS, INITIAL_QUEUE), "0 of 40 decided. 40 remaining.");
+    assert.equal(filterCount(RUNS, INITIAL_QUEUE, "remaining"), 40);
+    assert.equal(filterCount(RUNS, INITIAL_QUEUE, "decided"), 0);
+
+    const one = decide(INITIAL_QUEUE, "vb-brightwell", "approved");
+    assert.equal(progressLine(RUNS, one), "1 of 40 decided. 39 remaining.");
+    assert.equal(filterCount(RUNS, one, "decided"), 1);
+    assert.equal(riskBreakdown(RUNS, one)[0].decided, 1);
+
+    const back = undo(one, "vb-brightwell");
+    assert.equal(filterCount(RUNS, back, "remaining"), 40);
+    assert.equal(undo(back, "vb-brightwell"), back);
+  });
+
+  it("counts the clicks a shared yes saves once the queue is finished", () => {
+    let state = INITIAL_QUEUE;
+    for (const run of singleRunOrder(DECISIONS, RUNS)) {
+      state = decide(state, run.id, "approved");
+    }
+    for (const decision of sharedDecisions(DECISIONS, RUNS)) {
+      state = approveShared(DECISIONS, RUNS, state, decision.id);
+    }
+    assert.equal(filterCount(RUNS, state, "remaining"), 0);
+    assert.equal(clicksAlone(RUNS), 40);
+    assert.equal(clicksUsed(DECISIONS, RUNS, state), 17);
+    assert.equal(clicksSaved(DECISIONS, RUNS, state), 23);
+    assert.equal(
+      completionLine(DECISIONS, RUNS, state),
+      "All 40 runs are decided. Deciding each run alone would take 40 clicks. This queue took 17. Batch approval saved 23 clicks.",
+    );
+
+    const restored = undoShared(RUNS, state, "invoice-match");
+    assert.equal(filterCount(RUNS, restored, "remaining"), 12);
+    assert.equal(progressLine(RUNS, restored), "28 of 40 decided. 12 remaining.");
   });
 });

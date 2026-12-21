@@ -96,4 +96,4 @@ Each experiment README lists what that screen does not do. In short: no model ca
 
 State comments: the prototype sits in a measured frame. Opening a note restores the step, the picker, and the width. A new comment opens into the list and a short highlight fades. The empty filter shows an icon, a line, and Show resolved. Reduced motion keeps the motion still.
 
-Approval triage is a route on this branch. Forty fake ERP runs are grouped by what a yes would decide and ranked by risk, then wait. One yes covers a group only when it is low risk, the same change every time, and reversible. The rest are read one by one, and each group says why. It is not on the lab site until this branch merges.
+Approval triage ranks forty fake ERP runs by risk, then wait. One yes covers a group only when it is low risk, the same change every time, and reversible. The rest are read one by one, and each group says why. The page shows queue progress by risk, a Remaining / Decided / All filter, collapsed decided rows with Undo, and how many clicks the shared yeses saved once the queue is finished.
