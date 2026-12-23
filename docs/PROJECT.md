@@ -1,6 +1,6 @@
 # Agentic UX Lab — project passport
 
-Interaction problems in AI and enterprise software, built rather than described. Live at [https://agentic-ux-lab.pages.dev](https://agentic-ux-lab.pages.dev). The old [https://agentic-ux-lab.vercel.app](https://agentic-ux-lab.vercel.app) deployment stays up for now.
+Interaction problems in AI and enterprise software, built rather than described. Live at [https://lab.sergushkin.dev](https://lab.sergushkin.dev).
 
 Prototype only. Fake data throughout. No backend and no model calls.
 
@@ -14,8 +14,8 @@ Ten experiments are routes here. All but Approval triage have a short README GIF
 
 | Experiment | Question | Live | README |
 | --- | --- | --- | --- |
-| 02 · Usage widget | When you're spending a finite allowance, what number do you actually need to see? | [Live](https://agentic-ux-lab.pages.dev/experiments/usage-widget) | `docs/usage-widget.gif` |
-| Translation trust | When a system rewrites what you say, how do you know what it changed? | [Live](https://agentic-ux-lab.pages.dev/experiments/translation-trust) | `docs/translation-trust.gif` |
+| 02 · Usage widget | When you're spending a finite allowance, what number do you actually need to see? | [Live](https://lab.sergushkin.dev/experiments/usage-widget) | `docs/usage-widget.gif` |
+| Translation trust | When a system rewrites what you say, how do you know what it changed? | [Live](https://lab.sergushkin.dev/experiments/translation-trust) | `docs/translation-trust.gif` |
 | State comments | When someone leaves feedback on a running prototype, how does the next person land on exactly the moment it was about: the step, the open picker and the screen width, not just the page? | Route `/experiments/state-comments` | `docs/state-comments.gif` |
 | Draft review | When an assistant writes a draft for you, how do you review it in less time than writing it, change what matters, and still own the result? | Route `/experiments/draft-review` | `docs/draft-review.gif` |
 | Quiet approvals | When many agent actions are waiting, how does a person approve by consequence, with the ones that do not fit pulled out? | Route `/experiments/quiet-approvals` | `docs/quiet-approvals.gif` |
@@ -41,7 +41,7 @@ The home page is a grid of cards. Each card shows a drawn preview of that protot
 
 Next.js · TypeScript · Tailwind CSS. The home wash is a Paper shader. Node 22, pinned in `.nvmrc`. Install with `npm ci`.
 
-Hosting is Cloudflare Pages at [https://agentic-ux-lab.pages.dev](https://agentic-ux-lab.pages.dev). Static export only (`output: 'export'`). Build command `npm run build`, output directory `out`. The old [https://agentic-ux-lab.vercel.app](https://agentic-ux-lab.vercel.app) URL stays up for now. No server code: no API routes, no middleware, no server actions, no Pages Functions, no `_worker.js`.
+Hosting is Cloudflare Pages at [https://lab.sergushkin.dev](https://lab.sergushkin.dev). Static export only (`output: 'export'`). Build command `npm run build`, output directory `out`. No server code: no API routes, no middleware, no server actions, no Pages Functions, no `_worker.js`.
 
 ```bash
 npm run typecheck

@@ -18,7 +18,7 @@ External experiments are registry rows with an `href`. They have no route in thi
 
 ## Hosting
 
-Cloudflare Pages at https://agentic-ux-lab.pages.dev. Static export only (`output: 'export'`). Build command `npm run build`, output directory `out`. The old https://agentic-ux-lab.vercel.app deployment stays up for now. No server code: no API routes, no middleware, no server actions, no Pages Functions, no `_worker.js`.
+Cloudflare Pages at https://lab.sergushkin.dev. Static export only (`output: 'export'`). Build command `npm run build`, output directory `out`. No server code: no API routes, no middleware, no server actions, no Pages Functions, no `_worker.js`.
 
 ## Working here
 
