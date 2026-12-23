@@ -36,10 +36,34 @@ export function ExperimentPreview({ slug }: { slug: string }) {
           <TranslationTrust />
         </Stage>
       );
+    case "state-comments":
+      return (
+        <Stage>
+          <StateComments />
+        </Stage>
+      );
+    case "draft-review":
+      return (
+        <Stage>
+          <DraftReview />
+        </Stage>
+      );
     case "quiet-approvals":
       return (
         <Stage>
           <QuietApprovals />
+        </Stage>
+      );
+    case "absence-coverage":
+      return (
+        <Stage>
+          <AbsenceCoverage />
+        </Stage>
+      );
+    case "sourced-answers":
+      return (
+        <Stage>
+          <SourcedAnswers />
         </Stage>
       );
     case "silent-approvals":
@@ -52,6 +76,12 @@ export function ExperimentPreview({ slug }: { slug: string }) {
       return (
         <Stage>
           <AgentHud />
+        </Stage>
+      );
+    case "approval-triage":
+      return (
+        <Stage>
+          <ApprovalTriage />
         </Stage>
       );
     case "knowledge-atlas":
@@ -816,5 +846,310 @@ function Legend({
         {label}
       </text>
     </g>
+  );
+}
+
+const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
+
+/** The note about the clipped picker, next to the frame it puts back: step 2, picker open, 360 px. */
+function StateComments() {
+  const times = ["09:30", "10:30", "11:00", "14:30"] as const;
+  return (
+    <Frame id="state-comments">
+      <defs>
+        <clipPath id="state-comments-screen">
+          <rect x="60" y="66" width="208" height="292" rx="16" />
+        </clipPath>
+      </defs>
+      <rect x="52" y="24" width="224" height="342" rx="24" fill="var(--fg)" />
+      <text x="72" y="50" fill="var(--bg)" fontSize="12" fontFamily={MONO}>
+        2 / 3
+      </text>
+      <text x="256" y="50" fill="var(--bg)" fontSize="12" fontFamily={MONO} textAnchor="end">
+        360 px
+      </text>
+      <g clipPath="url(#state-comments-screen)">
+        <rect x="60" y="66" width="208" height="292" fill="var(--surface)" />
+        <text x="80" y="100" fill="var(--fg-muted)" fontSize="13">
+          Step 2
+        </text>
+        <text x="80" y="126" fill="var(--fg)" fontSize="18" fontWeight="600">
+          When should it be?
+        </text>
+        {times.map((time, index) => (
+          <g key={time}>
+            <rect
+              x={80 + index * 66}
+              y="150"
+              width="58"
+              height="38"
+              rx="10"
+              fill={index === 1 ? "var(--fg)" : "var(--surface-strong)"}
+              stroke="var(--border)"
+            />
+            <text
+              x={109 + index * 66}
+              y="174"
+              fill={index === 1 ? "var(--bg)" : "var(--fg)"}
+              fontSize="13"
+              fontWeight="500"
+              textAnchor="middle"
+            >
+              {time}
+            </text>
+          </g>
+        ))}
+        <rect x="80" y="300" width="92" height="34" rx="17" fill="var(--fg)" />
+        <text x="126" y="322" fill="var(--bg)" fontSize="13" fontWeight="500" textAnchor="middle">
+          Continue
+        </text>
+      </g>
+
+      <path d="M276 169 H318" stroke="var(--accent)" strokeWidth="1.5" strokeDasharray="3 4" />
+      <circle cx="268" cy="169" r="7" fill="var(--accent)" stroke="var(--surface)" strokeWidth="2" />
+
+      <rect x="318" y="106" width="286" height="126" rx="16" fill="var(--surface)" stroke="var(--accent)" strokeWidth="1.5" />
+      <text x="340" y="140" fill="var(--fg)" fontSize="16" fontWeight="560">
+        The picker clipped while
+      </text>
+      <text x="340" y="162" fill="var(--fg)" fontSize="16" fontWeight="560">
+        open at 360 px.
+      </text>
+      <rect x="340" y="182" width="232" height="28" rx="14" fill="var(--surface-strong)" />
+      <text x="354" y="200" fill="var(--fg-muted)" fontSize="11.5" fontFamily={MONO}>
+        Step 2 · picker open · 360 px
+      </text>
+
+      <rect x="318" y="248" width="286" height="78" rx="16" fill="var(--surface)" stroke="var(--border)" />
+      <rect x="340" y="270" width="196" height="10" rx="5" fill="var(--surface-strong)" />
+      <rect x="340" y="292" width="128" height="10" rx="5" fill="var(--border)" />
+    </Frame>
+  );
+}
+
+/** The draft counts its own decisions. The underline says which one it is unsure about. */
+function DraftReview() {
+  return (
+    <Frame id="draft-review">
+      <rect x="48" y="28" width="544" height="344" rx="20" fill="var(--surface)" stroke="var(--border)" />
+      <text x="76" y="68" fill="var(--fg-muted)" fontSize="13" fontWeight="560">
+        Draft reply
+      </text>
+      <text x="76" y="98" fill="var(--fg)" fontSize="19" fontWeight="600">
+        I made 6 decisions for you.
+      </text>
+      <text x="76" y="124" fill="var(--fg)" fontSize="19" fontWeight="600">
+        I&apos;m not sure about 3.
+      </text>
+      <line x1="76" x2="564" y1="148" y2="148" stroke="var(--border)" />
+
+      <text x="76" y="184" fill="var(--fg)" fontSize="16">
+        Hi Tomas,
+      </text>
+      <text x="76" y="218" fill="var(--fg)" fontSize="16">
+        Friday the 14th is too early for us, but I can
+      </text>
+      <line
+        x1="76"
+        x2="400"
+        y1="227"
+        y2="227"
+        stroke="var(--fg)"
+        strokeWidth="2"
+        strokeDasharray="1.5 4"
+        strokeLinecap="round"
+      />
+      <text x="76" y="250" fill="var(--fg)" fontSize="16">
+        send the report on Wednesday 19 March.
+      </text>
+      <line
+        x1="76"
+        x2="372"
+        y1="259"
+        y2="259"
+        stroke="var(--fg)"
+        strokeWidth="2"
+        strokeDasharray="1.5 4"
+        strokeLinecap="round"
+      />
+
+      <line x1="76" x2="564" y1="292" y2="292" stroke="var(--border)" />
+      <DraftKey x={76} label="I'm not sure" dash="1.5 4" stroke="var(--fg)" />
+      <DraftKey x={224} label="Not looked at" dash="5 4" stroke="var(--fg-muted)" />
+      <DraftKey x={384} label="Changed by you" stroke="var(--accent)" />
+    </Frame>
+  );
+}
+
+function DraftKey({ x, label, stroke, dash }: { x: number; label: string; stroke: string; dash?: string }) {
+  return (
+    <g>
+      <text x={x} y="328" fill="var(--fg-muted)" fontSize="14">
+        {label}
+      </text>
+      <line x1={x} x2={x + label.length * 7} y1="338" y2="338" stroke={stroke} strokeWidth="2" strokeDasharray={dash} strokeLinecap="round" />
+    </g>
+  );
+}
+
+const COVERAGE_ROWS = ["Answer from your notes", "Move your meetings", "Pass a message to its owner"] as const;
+
+/** Friday sets the limits; Monday is the other half of the switch. */
+function AbsenceCoverage() {
+  return (
+    <Frame id="absence-coverage">
+      <rect x="76" y="28" width="488" height="52" rx="26" fill="var(--surface-strong)" stroke="var(--border)" />
+      <rect x="80" y="32" width="240" height="44" rx="22" fill="var(--surface)" stroke="var(--border)" />
+      <text x="200" y="59" fontSize="14" textAnchor="middle">
+        <tspan fill="var(--fg)" fontWeight="600">
+          Friday
+        </tspan>
+        <tspan fill="var(--fg-muted)"> · before you leave</tspan>
+      </text>
+      <text x="442" y="59" fill="var(--fg-muted)" fontSize="14" textAnchor="middle">
+        Monday · when you are back
+      </text>
+
+      <rect x="76" y="100" width="488" height="176" rx="18" fill="var(--surface)" stroke="var(--border)" />
+      <text x="100" y="132" fill="var(--fg-muted)" fontSize="13" fontWeight="560">
+        What it may do
+      </text>
+      {COVERAGE_ROWS.map((row, index) => {
+        const y = 150 + index * 38;
+        return (
+          <g key={row}>
+            <rect x="100" y={y} width="22" height="22" rx="6" fill="var(--accent)" />
+            <path
+              d={`M105.5 ${y + 11.5} l4 4 l7.5 -8.5`}
+              fill="none"
+              stroke="var(--surface)"
+              strokeWidth="2.25"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <text x="136" y={y + 17} fill="var(--fg)" fontSize="16" fontWeight="500">
+              {row}
+            </text>
+          </g>
+        );
+      })}
+
+      <rect x="76" y="292" width="488" height="80" rx="18" fill="var(--surface)" stroke="var(--border)" />
+      <text x="100" y="320" fill="var(--fg-muted)" fontSize="13" fontWeight="560">
+        Where it stops
+      </text>
+      <rect x="101" y="335" width="20" height="20" rx="6" fill="none" stroke="var(--fg-muted)" strokeWidth="1.5" />
+      <text x="136" y="351" fill="var(--fg)" fontSize="16" fontWeight="500">
+        Also for people outside the company
+      </text>
+    </Frame>
+  );
+}
+
+const SOURCED_ROWS = [
+  { text: "The limit is €160 a night.", note: "Travel and expenses policy · 3.2", kind: "said" },
+  { text: "Your line manager can approve up to €200.", note: "Worked out from 2 passages", kind: "worked" },
+  { text: "Approval usually takes a day or two.", note: "No source. This is a guess.", kind: "guess" },
+] as const;
+
+const SOURCED_DASH = { said: undefined, worked: "8 5", guess: "2 6" } as const;
+
+/** One rule per kind of sentence: solid is quoted, dashed is worked out, dotted has no source. */
+function SourcedAnswers() {
+  return (
+    <Frame id="sourced-answers">
+      <rect x="48" y="24" width="544" height="48" rx="16" fill="var(--surface)" stroke="var(--fg)" strokeWidth="1.5" />
+      <text x="70" y="54" fill="var(--fg)" fontSize="15" fontWeight="500">
+        Can I book a hotel over the nightly limit?
+      </text>
+      <rect x="48" y="88" width="544" height="288" rx="20" fill="var(--surface)" stroke="var(--border)" />
+      {SOURCED_ROWS.map((row, index) => {
+        const y = 112 + index * 86;
+        return (
+          <g key={row.kind}>
+            <line
+              x1="74"
+              x2="74"
+              y1={y}
+              y2={y + 60}
+              stroke={row.kind === "said" ? "var(--fg)" : "var(--fg-muted)"}
+              strokeWidth="4"
+              strokeDasharray={SOURCED_DASH[row.kind]}
+            />
+            <text
+              x="94"
+              y={y + 24}
+              fill={row.kind === "guess" ? "var(--fg-muted)" : "var(--fg)"}
+              fontSize="18"
+              fontWeight="500"
+              fontStyle={row.kind === "guess" ? "italic" : undefined}
+            >
+              {row.text}
+            </text>
+            <text x="94" y={y + 48} fill="var(--fg-muted)" fontSize="13.5">
+              {row.note}
+            </text>
+          </g>
+        );
+      })}
+    </Frame>
+  );
+}
+
+/** The risk colours of approval-triage.module.css, light and dark. */
+const TRIAGE_RISK = [
+  { label: "High risk", count: 5, tone: "light-dark(#b42318, #ff8a7a)" },
+  { label: "Medium risk", count: 9, tone: "light-dark(#b54708, #f5b14c)" },
+  { label: "Low risk", count: 26, tone: "light-dark(#3b7a4b, #7cc98f)" },
+] as const;
+
+/** Forty runs, split by risk: fourteen are read one by one, twenty-six share three decisions. */
+function ApprovalTriage() {
+  let offset = 40;
+  return (
+    <Frame id="approval-triage">
+      <text x="40" y="54" fill="var(--fg)" fontSize="19" fontWeight="600">
+        40 runs are waiting for a person
+      </text>
+      {TRIAGE_RISK.map((risk, index) => {
+        const x = offset;
+        const width = (risk.count / 40) * 560;
+        offset += width;
+        return (
+          <g key={risk.label}>
+            <rect x={x} y="76" width={width - 3} height="16" fill={risk.tone} />
+            <rect x={40 + index * 164} y="110" width="10" height="10" fill={risk.tone} />
+            <text x={58 + index * 164} y="120" fill="var(--fg-muted)" fontSize="14">
+              {risk.label} {risk.count}
+            </text>
+          </g>
+        );
+      })}
+
+      <rect x="40" y="146" width="560" height="104" fill="var(--surface)" stroke="var(--border)" />
+      <rect x="40" y="146" width="5" height="104" fill={TRIAGE_RISK[0].tone} />
+      <text x="66" y="178" fill="var(--fg-muted)" fontSize="13" fontWeight="560">
+        Read one by one · 14
+      </text>
+      <text x="66" y="208" fill="var(--fg)" fontSize="18" fontWeight="600">
+        Change a vendor&apos;s bank account
+      </text>
+      <text x="66" y="232" fill="var(--fg-muted)" fontSize="14">
+        3 runs
+      </text>
+
+      <rect x="40" y="266" width="560" height="104" fill="var(--surface)" stroke="var(--border)" />
+      <rect x="40" y="266" width="5" height="104" fill={TRIAGE_RISK[2].tone} />
+      <text x="66" y="298" fill="var(--fg-muted)" fontSize="13" fontWeight="560">
+        One yes per decision · 26
+      </text>
+      <text x="66" y="332" fill="var(--fg)" fontSize="18" fontWeight="600">
+        26 runs share 3 decisions
+      </text>
+      <rect x="466" y="302" width="110" height="34" fill="var(--fg)" />
+      <text x="521" y="324" fill="var(--bg)" fontSize="14" fontWeight="500" textAnchor="middle">
+        Approve
+      </text>
+    </Frame>
   );
 }
