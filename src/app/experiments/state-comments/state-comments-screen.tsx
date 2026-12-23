@@ -24,6 +24,7 @@ import {
   STEP_VALUES,
   formatStateChip,
   normalizeState,
+  parseCommentIdFromSearch,
   parseStateFromSearch,
   serializeStateToSearch,
   type PrototypeFrameWidth,
@@ -61,6 +62,9 @@ function createCommentId(): string {
 function sameState(a: PrototypeState, b: PrototypeState): boolean {
   return a.step === b.step && a.picker === b.picker && a.width === b.width;
 }
+
+/** Matches the CSS breakpoint where the comments panel leaves the side and becomes a sheet. */
+const SHEET_QUERY = "(max-width: 879px)";
 
 function radioKeyDown<T extends string | number>(
   event: KeyboardEvent,
@@ -100,6 +104,14 @@ export function StateCommentsScreen() {
   const [commentsStoreReady, setCommentsStoreReady] = useState(false);
   const [motionOn, setMotionOn] = useState(false);
   const [liveMessage, setLiveMessage] = useState("");
+  // `?c=<id>` from the address bar, waiting for the comments store to load.
+  const [pendingLinkId, setPendingLinkId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [linkMissing, setLinkMissing] = useState(false);
+  const [scrollToId, setScrollToId] = useState<string | null>(null);
+  // null until the first matchMedia read, so the first paint already has the right panel.
+  const [isPhone, setIsPhone] = useState<boolean | null>(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const notesHeadingId = useId();
   const commentFieldId = useId();
   const stampId = useId();
@@ -111,22 +123,86 @@ export function StateCommentsScreen() {
   const stepRefs = useRef(new Map<PrototypeStep, HTMLButtonElement>());
   const personRefs = useRef(new Map<string, HTMLButtonElement>());
   const chipRefs = useRef(new Map<string, HTMLButtonElement>());
+  const sheetRef = useRef<HTMLDialogElement>(null);
+  const notesHeadingRef = useRef<HTMLHeadingElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
 
-  const ready = urlStateReady && commentsStoreReady;
+  const ready = urlStateReady && commentsStoreReady && isPhone !== null;
+
+  // The selection only holds while the frame still shows that comment's state.
+  const selectedComment = useMemo(() => {
+    const found = comments.find((comment) => comment.id === selectedId);
+    return found && sameState(found.state, prototypeState) ? found : null;
+  }, [comments, selectedId, prototypeState]);
 
   useEffect(() => {
     const restored = parseStateFromSearch(window.location.search);
     setPrototypeState(restored);
+    setPendingLinkId(parseCommentIdFromSearch(window.location.search));
     setUrlStateReady(true);
   }, []);
 
   useEffect(() => {
     if (!urlStateReady) return;
-    const nextSearch = `?${serializeStateToSearch(prototypeState)}`;
+    const linkId = selectedComment?.id ?? pendingLinkId;
+    const nextSearch = `?${serializeStateToSearch(prototypeState, linkId)}`;
     if (window.location.search !== nextSearch) {
       window.history.replaceState({}, "", `${window.location.pathname}${nextSearch}`);
     }
-  }, [prototypeState, urlStateReady]);
+  }, [prototypeState, selectedComment, pendingLinkId, urlStateReady]);
+
+  // Resolve `?c=` once comments are loaded: the comment's own state wins over the
+  // rest of the link, because the comment is the more specific pointer.
+  useEffect(() => {
+    if (!urlStateReady || !commentsStoreReady || !pendingLinkId) return;
+    const target = comments.find((comment) => comment.id === pendingLinkId);
+    setPendingLinkId(null);
+    if (!target) {
+      setLinkMissing(true);
+      setLiveMessage("The linked comment is not saved in this browser. The frame is restored from the link.");
+      return;
+    }
+    setPrototypeState(normalizeState(target.state));
+    setSelectedId(target.id);
+    setScrollToId(target.id);
+    setLiveMessage(`Opened the linked comment on ${formatStateChip(target.state)}.`);
+  }, [urlStateReady, commentsStoreReady, pendingLinkId, comments]);
+
+  // Drop a selection the frame has moved away from, so the URL never points at
+  // a comment while showing a different state.
+  useEffect(() => {
+    if (selectedId && !selectedComment) setSelectedId(null);
+  }, [selectedId, selectedComment]);
+
+  // On a phone the list lives in the sheet: wait until it is open, then scroll.
+  useEffect(() => {
+    if (!scrollToId || !ready) return;
+    if (isPhone && !sheetOpen) return;
+    const row = document.querySelector<HTMLElement>(`[data-comment-id="${CSS.escape(scrollToId)}"]`);
+    row?.scrollIntoView({ block: "nearest", behavior: reducedMotion ? "auto" : "smooth" });
+    setScrollToId(null);
+  }, [scrollToId, ready, isPhone, sheetOpen, reducedMotion]);
+
+  // The sheet exists only below the side-panel breakpoint: close it when the window grows.
+  useEffect(() => {
+    const query = window.matchMedia(SHEET_QUERY);
+    const sync = () => {
+      setIsPhone(query.matches);
+      if (!query.matches) setSheetOpen(false);
+    };
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  // showModal() makes everything outside the sheet inert (the frame, the controls and
+  // the site header), adds the backdrop and turns Esc into a close request.
+  useEffect(() => {
+    const sheet = sheetRef.current;
+    if (!sheet || !sheetOpen || sheet.open) return;
+    sheet.showModal();
+    notesHeadingRef.current?.focus({ preventScroll: true });
+  }, [sheetOpen]);
 
   useEffect(() => {
     const stored = readStoredComments(window.localStorage);
@@ -146,7 +222,7 @@ export function StateCommentsScreen() {
   }, [ready]);
 
   useEffect(() => {
-    if (prototypeState.picker !== "open") return;
+    if (prototypeState.picker !== "open" || sheetOpen) return;
     const closeOnEscape = (event: globalThis.KeyboardEvent) => {
       if (event.key !== "Escape") return;
       event.preventDefault();
@@ -155,7 +231,7 @@ export function StateCommentsScreen() {
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [prototypeState.picker]);
+  }, [prototypeState.picker, sheetOpen]);
 
   useEffect(() => {
     const scroller = matScrollRef.current;
@@ -240,6 +316,8 @@ export function StateCommentsScreen() {
     };
 
     setFreshId(nextComment.id);
+    setSelectedId(nextComment.id);
+    setLinkMissing(false);
     setComments((prev) => [nextComment, ...prev]);
     setDraftComment("");
     setLiveMessage("Comment added for this frame.");
@@ -253,16 +331,38 @@ export function StateCommentsScreen() {
     );
   };
 
-  const restoreCommentState = (state: PrototypeState) => {
-    const next = normalizeState(state);
+  const openSheet = () => {
+    setSheetOpen(true);
+    if (selectedComment) setScrollToId(selectedComment.id);
+  };
+
+  // Update state right away (the dialog's close event fires a task later), then close it.
+  const closeSheet = () => {
+    setSheetOpen(false);
+    const sheet = sheetRef.current;
+    if (sheet?.open) sheet.close();
+  };
+
+  // Fires for the Close button, Esc and a tap on the backdrop alike.
+  const onSheetClosed = () => {
+    setSheetOpen(false);
+    launcherRef.current?.focus({ preventScroll: true });
+  };
+
+  const restoreComment = (comment: PrototypeComment) => {
+    const next = normalizeState(comment.state);
     setHeld(false);
     setPrototypeState(next);
+    setSelectedId(comment.id);
+    setLinkMissing(false);
     setLiveMessage(`Frame set to ${formatStateChip(next)}.`);
     armPulse();
+    // On a phone, step out of the sheet so the restored frame is what you see.
+    if (sheetOpen) closeSheet();
   };
 
   const copyCommentLink = async (state: PrototypeState, commentId: string) => {
-    const url = `${window.location.origin}${window.location.pathname}?${serializeStateToSearch(state)}`;
+    const url = `${window.location.origin}${window.location.pathname}?${serializeStateToSearch(state, commentId)}`;
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(url);
@@ -306,6 +406,81 @@ export function StateCommentsScreen() {
     const slot = TIME_SLOTS[next].value;
     chipRefs.current.get(slot)?.focus({ preventScroll: true });
   };
+
+  const openCount = comments.filter((comment) => !comment.resolved).length;
+
+  const notesBody = (
+    <>
+      <div className={styles.notesHead}>
+        <h2 id={notesHeadingId} ref={notesHeadingRef} tabIndex={-1}>
+          Comments
+        </h2>
+        <div className={styles.notesHeadActions}>
+          <label className={styles.filter}>
+            <input
+              type="checkbox"
+              checked={hideResolved}
+              onChange={(event) => setHideResolved(event.target.checked)}
+            />
+            Hide resolved
+          </label>
+          {isPhone ? (
+            <button type="button" className={styles.closeBtn} onClick={closeSheet}>
+              Close<span className="sr-only"> comments</span>
+            </button>
+          ) : null}
+        </div>
+      </div>
+
+      {linkMissing ? (
+        <p className={styles.linkNote} data-link-missing>
+          The linked comment isn&rsquo;t saved in this browser, so only its frame opened. Comments
+          live in each browser&rsquo;s storage.
+        </p>
+      ) : null}
+
+      <form className={styles.composer} onSubmit={handleAddComment}>
+        <label htmlFor={commentFieldId}>Add comment</label>
+        <p className={`${styles.stamp} ${styles.liveStamp}`} id={stampId}>
+          <span className={styles.pin} aria-hidden="true" />
+          {formatStateChip(prototypeState)}
+        </p>
+        <textarea
+          id={commentFieldId}
+          className={styles.field}
+          value={draftComment}
+          onChange={(event) => setDraftComment(event.target.value)}
+          rows={3}
+          aria-describedby={stampId}
+          placeholder="What should the next person see in this frame?"
+        />
+        <button className={styles.submit} type="submit" disabled={!draftComment.trim()}>
+          Add comment
+        </button>
+      </form>
+
+      <ul className={styles.list}>
+        {visibleComments.length === 0 ? (
+          <EmptyFilter filtered={hideResolved} onShowResolved={() => setHideResolved(false)} />
+        ) : null}
+        {visibleComments.map((comment, index) => (
+          <CommentItem
+            key={comment.id}
+            comment={comment}
+            arriving={comment.id === freshId}
+            reducedMotion={reducedMotion}
+            spaced={index < visibleComments.length - 1}
+            copied={copyFeedbackId === comment.id}
+            matched={sameState(comment.state, prototypeState)}
+            selected={selectedComment?.id === comment.id}
+            onRestore={restoreComment}
+            onToggleResolved={toggleResolved}
+            onCopyLink={copyCommentLink}
+          />
+        ))}
+      </ul>
+    </>
+  );
 
   return (
     <div className={styles.page}>
@@ -434,62 +609,55 @@ export function StateCommentsScreen() {
           </div>
         </section>
 
-        <aside className={styles.notes} data-notes aria-labelledby={notesHeadingId}>
-          <div className={styles.notesCard}>
-            <div className={styles.notesHead}>
-              <h2 id={notesHeadingId}>Comments</h2>
-              <label className={styles.filter}>
-                <input
-                  type="checkbox"
-                  checked={hideResolved}
-                  onChange={(event) => setHideResolved(event.target.checked)}
-                />
-                Hide resolved
-              </label>
-            </div>
-
-            <form className={styles.composer} onSubmit={handleAddComment}>
-              <label htmlFor={commentFieldId}>Add comment</label>
-              <p className={`${styles.stamp} ${styles.liveStamp}`} id={stampId}>
-                <span className={styles.pin} aria-hidden="true" />
-                {formatStateChip(prototypeState)}
-              </p>
-              <textarea
-                id={commentFieldId}
-                className={styles.field}
-                value={draftComment}
-                onChange={(event) => setDraftComment(event.target.value)}
-                rows={3}
-                aria-describedby={stampId}
-                placeholder="What should the next person see in this frame?"
-              />
-              <button className={styles.submit} type="submit" disabled={!draftComment.trim()}>
-                Add comment
-              </button>
-            </form>
-
-            <ul className={styles.list}>
-              {visibleComments.length === 0 ? (
-                <EmptyFilter filtered={hideResolved} onShowResolved={() => setHideResolved(false)} />
-              ) : null}
-              {visibleComments.map((comment, index) => (
-                <CommentItem
-                  key={comment.id}
-                  comment={comment}
-                  arriving={comment.id === freshId}
-                  reducedMotion={reducedMotion}
-                  spaced={index < visibleComments.length - 1}
-                  copied={copyFeedbackId === comment.id}
-                  matched={sameState(comment.state, prototypeState)}
-                  onRestore={restoreCommentState}
-                  onToggleResolved={toggleResolved}
-                  onCopyLink={copyCommentLink}
-                />
-              ))}
-            </ul>
-          </div>
-        </aside>
+        {isPhone ? null : (
+          <aside className={styles.notes} data-notes aria-labelledby={notesHeadingId}>
+            <div className={styles.notesCard}>{notesBody}</div>
+          </aside>
+        )}
       </div>
+      {isPhone ? (
+        <>
+          <button
+            type="button"
+            ref={launcherRef}
+            className={styles.launcher}
+            data-launcher
+            aria-haspopup="dialog"
+            aria-expanded={sheetOpen}
+            onClick={openSheet}
+          >
+            <span className={styles.launcherText}>
+              {selectedComment ? (
+                <>
+                  <span className="sr-only">Comments, showing: </span>
+                  {selectedComment.text}
+                </>
+              ) : linkMissing ? (
+                "Comments · linked note not saved here"
+              ) : (
+                "Comments"
+              )}
+            </span>{" "}
+            <span className={styles.launcherCount}>{openCount} open</span>
+          </button>
+          <dialog
+            ref={sheetRef}
+            className={styles.sheet}
+            data-notes
+            data-sheet
+            aria-labelledby={notesHeadingId}
+            onClose={onSheetClosed}
+            onClick={(event) => {
+              // The dialog box itself has no padding, so a click that lands on it
+              // (not on its content) is a click on the backdrop.
+              if (event.target === event.currentTarget) closeSheet();
+            }}
+          >
+            <span className={styles.grabber} aria-hidden="true" />
+            <div className={styles.sheetBody}>{sheetOpen ? notesBody : null}</div>
+          </dialog>
+        </>
+      ) : null}
       <p className="sr-only" aria-live="polite">
         {liveMessage}
       </p>
@@ -730,6 +898,7 @@ function CommentItem({
   spaced,
   copied,
   matched,
+  selected,
   onRestore,
   onToggleResolved,
   onCopyLink,
@@ -740,7 +909,8 @@ function CommentItem({
   spaced: boolean;
   copied: boolean;
   matched: boolean;
-  onRestore: (state: PrototypeState) => void;
+  selected: boolean;
+  onRestore: (comment: PrototypeComment) => void;
   onToggleResolved: (id: string) => void;
   onCopyLink: (state: PrototypeState, commentId: string) => void;
 }) {
@@ -750,6 +920,7 @@ function CommentItem({
   return (
     <li
       data-comment-id={comment.id}
+      data-selected={selected ? "true" : "false"}
       data-open={open ? "true" : "false"}
       className={arriving ? `${styles.row} ${styles.live}` : styles.row}
     >
@@ -759,9 +930,14 @@ function CommentItem({
             data-highlight={highlight ? "on" : "off"}
             className={`${styles.card} ${comment.resolved ? styles.cardResolved : ""} ${
               matched ? styles.cardMatch : ""
-            } ${highlight ? styles.wash : ""}`}
+            } ${selected ? styles.cardSelected : ""} ${highlight ? styles.wash : ""}`}
           >
-            <button type="button" className={styles.commentBtn} onClick={() => onRestore(comment.state)} aria-current={matched ? "true" : undefined}>
+            <button
+              type="button"
+              className={styles.commentBtn}
+              onClick={() => onRestore(comment)}
+              aria-current={selected ? "true" : undefined}
+            >
               <p className={styles.commentText}>{comment.text}</p>
               <span className={styles.stamp}>
                 <span className={styles.pin} aria-hidden="true" />
@@ -769,7 +945,11 @@ function CommentItem({
               </span>
             </button>
             <div className={styles.actions}>
-              {matched ? <span className={styles.here}>On this frame</span> : null}
+              {selected ? (
+                <span className={styles.here}>In the link</span>
+              ) : matched ? (
+                <span className={styles.here}>On this frame</span>
+              ) : null}
               <button type="button" className={styles.textBtn} onClick={() => onToggleResolved(comment.id)}>
                 {comment.resolved ? "Mark unresolved" : "Mark resolved"}
               </button>
