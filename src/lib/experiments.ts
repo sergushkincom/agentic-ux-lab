@@ -20,7 +20,7 @@ export const experiments: Experiment[] = [
     title: "Workflow canvas",
     question:
       "What does an interface look like when a system is honest about not knowing, and hands the decision back to a person?",
-    href: "https://workflow-canvas.pages.dev/experiments/workflow-canvas",
+    href: "https://workflow.sergushkin.dev/experiments/workflow-canvas",
   },
   {
     slug: "usage-widget",
@@ -88,7 +88,7 @@ export const experiments: Experiment[] = [
     title: "Knowledge Atlas",
     question:
       "What if the way an AI sorted your notes were something you could see, question and overrule, and the AI then left your correction alone?",
-    href: "https://knowledge-atlas-abj.pages.dev",
+    href: "https://atlas.sergushkin.dev",
   },
   {
     slug: "keyword-tracker",
@@ -96,14 +96,14 @@ export const experiments: Experiment[] = [
     // The keyword-tracker README has no "The question" line. This is that repo's description.
     question:
       "A keyword rank tracker where the table is the chart — a clickable prototype in React and TypeScript.",
-    href: "https://keyword-tracker-b3d.pages.dev",
+    href: "https://keywords.sergushkin.dev",
   },
   {
     slug: "permission-rings",
     title: "Permission rings",
     question:
       "When a scheduling agent can take other people's time, how does a person say how far it may go — without a settings page nobody reads, and without turning every booking into a request?",
-    href: "https://permission-rings.vercel.app",
+    href: "https://permission-rings.sergushkin.dev",
   },
 ];
 

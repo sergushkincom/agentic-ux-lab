@@ -1,9 +1,9 @@
 # 02 · Usage widget
 
+[Live demo →](https://lab.sergushkin.dev/experiments/usage-widget)
+
 **The question:** when you're spending a finite allowance, what number do you actually
 need to see?
-
-[Live demo →](https://agentic-ux-lab.pages.dev/experiments/usage-widget)
 
 ## What it is
 

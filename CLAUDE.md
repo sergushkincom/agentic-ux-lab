@@ -59,8 +59,7 @@ the widget to switch size (small/medium/large) and scenario.
 Stack: Next.js 15 (App Router), React 19, TypeScript (strict), Tailwind CSS v4 via
 `@tailwindcss/postcss`. Path alias `@/*` → `src/*`. Hosted on Cloudflare Pages
 as a static export (`output: 'export'`, build `npm run build`, output `out`) at
-https://agentic-ux-lab.pages.dev. The old https://agentic-ux-lab.vercel.app
-deployment stays up. No server runtime and no Pages Functions.
+https://lab.sergushkin.dev. No server runtime and no Pages Functions.
 
 ## Layout conventions
 
