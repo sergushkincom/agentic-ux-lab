@@ -42,5 +42,3 @@ Each of those is a real feature. None of them is required to see whether a strip
 npm run dev
 # → http://localhost:3000/experiments/agent-hud
 ```
-
-[DENYS: anything you'd say differently about the reply sitting on the button]

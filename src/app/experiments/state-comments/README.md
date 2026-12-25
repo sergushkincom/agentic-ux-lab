@@ -28,8 +28,6 @@ up in a design critique, a bug report, and a support reply.
 This prototype keeps that moment on the comment. The frame width, the step, and
 whether the picker is open travel with the words, in the list and in the link.
 
-[DENYS: what I'd test next]
-
 ## Four decisions I'd defend
 
 **1. The state is first-class, not metadata.**

@@ -12,8 +12,6 @@ Route: `/experiments/silent-approvals`
 
 One paused step, waiting for a person, is an honest handoff. Forty of them, each with its own confirm, is a queue. People learn to click through, and the request for a decision becomes a gesture. The class of problem is to group the waiting work by what a yes would do, decide once for that group, and keep the ones that do not fit outside that decision.
 
-[DENYS: what I'd test next]
-
 ## What this screen does
 
 Forty flows on a reading-room desk. They are grouped by what a yes would do: someone would be told, money would move, then only the record changes. One button covers the group. Four flows are already set aside, because they do not share that consequence, and a person can set another one aside before deciding. Each slip still shows when it arrived. That time does not set the order.
