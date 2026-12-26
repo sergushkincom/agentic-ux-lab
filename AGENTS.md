@@ -4,7 +4,7 @@ This is a design lab. Each experiment is a small interactive prototype that answ
 
 ## Experiments
 
-Internal routes live under `src/app/experiments/<slug>/` and are registered in `src/lib/experiments.ts`. The home page and the experiment shell both read that registry. A new internal experiment needs a registry row, a `page.tsx`, a `README.md` (the question, the decisions, and what was left out), a row in the root README table, and a line in `docs/PROJECT.md`.
+Internal routes live under `src/app/experiments/<slug>/` and are registered in `src/lib/experiments.ts`. The home page and the experiment shell both read that registry. A new internal experiment needs a registry row, a `page.tsx` that exports `experimentMetadata("<slug>")` as its metadata, a `README.md` (the question, the decisions, and what was left out), a row in the root README table, and a line in `docs/PROJECT.md`.
 
 State comments (`/experiments/state-comments`) pins a note to the step, the open picker, and the frame width. Notes stay in `localStorage`. The shareable link is that state. Opening a note puts the frame back.
 

@@ -24,7 +24,7 @@ export default function ExperimentLayout({
         </Link>
         {experiment && (
           <>
-            <span className="shrink-0 font-medium">
+            <h1 className="shrink-0 font-medium">
               {experiment.number ? (
                 <>
                   <span className="font-mono tabular-nums text-[var(--fg-muted)]">
@@ -34,7 +34,7 @@ export default function ExperimentLayout({
                 </>
               ) : null}
               {experiment.title}
-            </span>
+            </h1>
             <span className="truncate text-[var(--fg-muted)]">{experiment.question}</span>
           </>
         )}
