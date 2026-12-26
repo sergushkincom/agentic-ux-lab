@@ -636,3 +636,89 @@ export function approvedIds(items: readonly WaitingFlow[], state: DeskState): st
     .map((entry) => entry.item.id);
   return [...fromGroups, ...fromExceptions];
 }
+
+/* ---- The same flows as a plain queue ---- */
+
+/**
+ * The same forty flows, the way a plain queue would show them: arrival order,
+ * one identical confirm each. This view is read-only. It is the problem the
+ * desk answers, so nothing here can approve anything.
+ */
+
+export type QueueRow = {
+  item: WaitingFlow;
+  /** 1-based place in the queue. */
+  position: number;
+};
+
+export type DigestLine = {
+  key: string;
+  text: string;
+  /** True for a flow that should never have shared a yes with the rest. */
+  misfit: boolean;
+};
+
+export const QUEUE_PROMPT = "Needs your confirmation";
+
+export function queueOrder(items: readonly WaitingFlow[]): QueueRow[] {
+  return [...items]
+    .sort((a, b) => a.arrived - b.arrived)
+    .map((item, index) => ({ item, position: index + 1 }));
+}
+
+export function misfits(items: readonly WaitingFlow[]): QueueRow[] {
+  return queueOrder(items).filter((row) => row.item.aside != null);
+}
+
+/**
+ * The plain count of the problem: how many confirms, how many of them should
+ * not share a yes, and how many yeses a person has given before the first of
+ * those arrives.
+ */
+export function queueHeadline(items: readonly WaitingFlow[]): string {
+  const total = items.length;
+  const odd = misfits(items);
+  if (odd.length === 0) {
+    return `As a queue, this is ${total} identical confirms.`;
+  }
+  const first = odd[0];
+  const before = first.position - 1;
+  const yeses = before === 1 ? "1 yes" : `${before} yeses`;
+  return `As a queue, this is ${total} identical confirms. ${odd.length} of them should not share a yes. The first of those is ${ordinal(first.position)} in line, after ${yeses}.`;
+}
+
+const GROUP_DIGEST: Record<Consequence, (group: readonly WaitingFlow[]) => string> = {
+  told: (group) =>
+    group.length === 1
+      ? "1 message to someone already in the reading room"
+      : `${group.length} messages to people already in the reading room`,
+  paid: (group) =>
+    `${group.length} ${group.length === 1 ? "payment" : "payments"}, ${formatMoney(spendTotal(group))} together`,
+  filed: (group) =>
+    group.length === 1
+      ? "1 filing change that can be undone"
+      : `${group.length} filing changes that can be undone`,
+};
+
+/**
+ * What a yes on every card, in arrival order, would add up to. Group lines
+ * come first, then each flow that does not fit, with its place in line and
+ * the reason it was set aside on the desk.
+ */
+export function clickThroughDigest(items: readonly WaitingFlow[]): DigestLine[] {
+  const grouped = GROUP_ORDER.flatMap((consequence) => {
+    const group = membersOf(items, INITIAL_DESK, consequence);
+    if (group.length === 0) return [];
+    return [{ key: consequence, text: GROUP_DIGEST[consequence](group), misfit: false }];
+  });
+  const odd = misfits(items).map((row) => ({
+    key: row.item.id,
+    text: `${row.item.title} (${ordinal(row.position)} in line). ${row.item.aside}`,
+    misfit: true,
+  }));
+  return [...grouped, ...odd];
+}
+
+export function queueToggleLabel(count: number, open: boolean): string {
+  return open ? "Hide the queue" : `Show the ${count} as they arrived`;
+}

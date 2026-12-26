@@ -49,6 +49,7 @@ import {
   type Verdict,
   type WaitingFlow,
 } from "./flows";
+import { ArrivalQueue } from "./arrival-queue";
 import { PaperStack } from "./paper-stack";
 
 export function SilentApprovalsScreen() {
@@ -166,6 +167,8 @@ export function SilentApprovalsScreen() {
         <p role="status" aria-atomic="true" className={styles.status}>
           {note}
         </p>
+
+        <ArrivalQueue items={FLOWS} />
 
         <div className={styles.layout}>
           <section aria-labelledby={groupsHeading} className={styles.decisions}>
