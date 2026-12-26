@@ -20,6 +20,16 @@ const routes = smokeRoutes();
 const NEXT_ERROR_TEXT =
   /Application error: a (?:client|server)-side exception has occurred|This page could not be found/;
 
+test("every experiment has its own title, description and heading", async ({ page }) => {
+  for (const experiment of experiments.filter((entry) => !entry.href)) {
+    await page.goto(experimentHref(experiment));
+    await expect(page).toHaveTitle(`${experiment.title} · Agentic UX Lab`);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", experiment.question);
+    await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  }
+});
+
 test("smoke routes are the index plus internal experiments only", () => {
   expect(routes[0]).toBe("/");
   expect(routes.filter((route) => route === "/")).toHaveLength(1);
