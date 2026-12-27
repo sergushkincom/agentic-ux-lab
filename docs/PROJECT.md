@@ -63,7 +63,7 @@ Shipped and live:
 - Usage widget, with the README GIF and the two stills under it.
 - Translation trust, with a live link in the experiments table and a README GIF beside the usage-widget GIF.
 - README GIFs for State comments, Draft review, Quiet approvals, Absence coverage, Sourced answers, Silent approvals, and Agent HUD.
-- Registry-driven index and experiment shell. The index is a card grid with a preview of each experiment.
+- Registry-driven index and experiment shell. The index is a card grid with a preview of each experiment. The experiment header has Previous and Next links that follow registry order among the routes in this repo, so a person can move between experiments without returning to the list. External experiments stay on the index only.
 - Home cards lift on hover, and stay still when reduced motion is on.
 - A soft light wash behind the home grid. It is still when motion is reduced or WebGL is missing.
 - Open Graph image for links to the site.
