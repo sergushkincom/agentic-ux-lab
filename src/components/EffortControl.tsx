@@ -14,6 +14,7 @@ export function EffortControl({ value, onChange }: EffortControlProps) {
     <div
       className="flex h-6 items-center justify-between gap-3"
       data-no-drag
+      data-notice="usage-effort"
       role="group"
       aria-label={copy.effortLabel}
     >

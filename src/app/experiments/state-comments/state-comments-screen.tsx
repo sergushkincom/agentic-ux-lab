@@ -350,7 +350,7 @@ export function StateCommentsScreen() {
                 ))}
               </div>
             </div>
-            <div>
+            <div data-notice="comments-width">
               <p className={styles.controlLabel} id="width-label">
                 Width
               </p>
@@ -397,6 +397,7 @@ export function StateCommentsScreen() {
                 <div
                   className={styles.device}
                   data-frame
+                  data-notice="comments-frame"
                   data-width={prototypeState.width}
                   role="region"
                   aria-label="Prototype frame"
@@ -434,7 +435,7 @@ export function StateCommentsScreen() {
           </div>
         </section>
 
-        <aside className={styles.notes} data-notes aria-labelledby={notesHeadingId}>
+        <aside className={styles.notes} data-notes data-notice="comments-restore" aria-labelledby={notesHeadingId}>
           <div className={styles.notesCard}>
             <div className={styles.notesHead}>
               <h2 id={notesHeadingId}>Comments</h2>
@@ -763,7 +764,7 @@ function CommentItem({
           >
             <button type="button" className={styles.commentBtn} onClick={() => onRestore(comment.state)} aria-current={matched ? "true" : undefined}>
               <p className={styles.commentText}>{comment.text}</p>
-              <span className={styles.stamp}>
+              <span className={styles.stamp} data-notice={comment.id === SEEDED_COMMENTS[0]?.id ? "comments-chip" : undefined}>
                 <span className={styles.pin} aria-hidden="true" />
                 {formatStateChip(comment.state)}
               </span>

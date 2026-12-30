@@ -166,7 +166,7 @@ export function QuietApprovalsScreen() {
           </p>
         </div>
 
-        <section aria-labelledby={groupsHeading} className="flex flex-col gap-3">
+        <section aria-labelledby={groupsHeading} data-notice="quiet-groups" className="flex flex-col gap-3">
           <h2 id={groupsHeading} className="text-sm font-medium">
             One decision for each consequence
           </h2>
@@ -187,7 +187,7 @@ export function QuietApprovalsScreen() {
           </ul>
         </section>
 
-        <section aria-labelledby={exceptionsHeading} className="flex flex-col gap-3">
+        <section aria-labelledby={exceptionsHeading} data-notice="quiet-pulled" className="flex flex-col gap-3">
           <div className="flex flex-col gap-2">
             <h2 id={exceptionsHeading} className="text-sm font-medium">
               Pulled out
@@ -270,6 +270,7 @@ function GroupCard({
             <button
               type="button"
               id={approveButtonId(consequence)}
+              data-notice={consequence === "visible" ? "quiet-approve" : undefined}
               onClick={onApprove}
               className={primary}
             >
@@ -281,6 +282,7 @@ function GroupCard({
             <button
               type="button"
               id={showButtonId(consequence)}
+              data-notice={consequence === "visible" ? "quiet-show" : undefined}
               aria-expanded={listOpen}
               aria-controls={listId(consequence)}
               onClick={onToggle}

@@ -27,11 +27,17 @@ export function WidgetSmall({ model }: WidgetSmallProps) {
     <div className="flex h-full flex-col items-center justify-center">
       <ModelRing model={model} diameter={RING} bindingOnly />
       <Gap h={8} />
-      <span className="widget-percentage leading-none">{formatPercent(used)}</span>
+      <span className="widget-percentage leading-none" data-notice="usage-percent">
+        {formatPercent(used)}
+      </span>
       <Gap h={4} />
       <span className="widget-model-name leading-none">{model.name}</span>
       <Gap h={4} />
-      <p className="widget-status-line m-0 leading-none" style={{ color: statusColor }}>
+      <p
+        className="widget-status-line m-0 leading-none"
+        data-notice="usage-time"
+        style={{ color: statusColor }}
+      >
         {status}
       </p>
     </div>

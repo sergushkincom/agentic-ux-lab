@@ -103,7 +103,7 @@ export function ReviewScreen() {
           <h2 id="draft-heading" className="text-sm font-medium">
             Draft reply
           </h2>
-          <p data-testid="headline" className="mt-2 text-base leading-snug font-medium">
+          <p data-testid="headline" data-notice="draft-decisions" className="mt-2 text-base leading-snug font-medium">
             {headline(review)}
           </p>
 
@@ -121,6 +121,7 @@ export function ReviewScreen() {
 
           <div
             data-testid="draft"
+            data-notice="draft-marks"
             className="mt-4 flex flex-col gap-3 border-t border-[var(--border)] pt-4 leading-relaxed"
           >
             <p className="text-sm text-[var(--fg-muted)]">
@@ -170,6 +171,7 @@ export function ReviewScreen() {
             <div className="flex flex-col gap-1">
               <button
                 type="button"
+                data-notice="draft-sure"
                 onClick={() => update(acceptSure(review))}
                 className={`${quiet} self-start bg-[var(--surface)]`}
               >
@@ -182,7 +184,7 @@ export function ReviewScreen() {
           )}
         </section>
 
-        <section aria-labelledby="send-heading" className={card}>
+        <section aria-labelledby="send-heading" data-notice="draft-send" className={card}>
           <h2 id="send-heading" className="text-sm font-medium">
             Send
           </h2>

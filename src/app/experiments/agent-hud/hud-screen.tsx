@@ -104,7 +104,7 @@ export function HudScreen() {
           agent goes back to work. The clock is sped up. Nothing is sent anywhere.
         </p>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2" data-notice="hud-strip">
           <h2 id={headingId} className="text-sm font-medium">
             On the strip
           </h2>
@@ -147,6 +147,7 @@ function AgentRow({
     <li
       data-agent={agent.id}
       data-status={agent.status}
+      data-notice={waiting ? "hud-waiting" : undefined}
       className={`border-t border-[var(--border)] px-3 py-3 first:border-t-0 ${
         waiting ? "shadow-[inset_3px_0_0_var(--accent)]" : ""
       }`}
@@ -160,7 +161,12 @@ function AgentRow({
           <span className="tabular-nums">{elapsedLabel(agent.elapsedMin)}</span>
           <span className="sr-only"> elapsed</span>
         </p>
-        <p className="ml-auto shrink-0 text-sm tabular-nums">{limitLeftLabel(agent.limitLeft)}</p>
+        <p
+          className="ml-auto shrink-0 text-sm tabular-nums"
+          data-notice={waiting ? "hud-limit" : undefined}
+        >
+          {limitLeftLabel(agent.limitLeft)}
+        </p>
       </div>
 
       <p className="mt-1 pl-[18px] text-sm leading-relaxed">{line}</p>
@@ -178,7 +184,7 @@ function AgentRow({
       </div>
 
       {waiting ? (
-        <div className="mt-3 flex flex-wrap gap-2 pl-[18px]">
+        <div className="mt-3 flex flex-wrap gap-2 pl-[18px]" data-notice="hud-reply">
           <button
             type="button"
             id={approveButtonId(agent.id)}

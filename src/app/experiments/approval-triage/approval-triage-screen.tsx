@@ -284,7 +284,9 @@ export function ApprovalTriageScreen() {
         ) : (
           <div className={styles.tallyBlock}>
             <p className={styles.tally}>{summaryLine(DECISIONS, RUNS, state)}</p>
-            <p className={styles.waitLine}>{waitLine(RUNS, state)}</p>
+            <p className={styles.waitLine} data-notice="triage-wait">
+              {waitLine(RUNS, state)}
+            </p>
             <p role="status" aria-atomic="true" className={styles.status}>
               {note}
             </p>
@@ -300,7 +302,7 @@ export function ApprovalTriageScreen() {
           </a>
         </nav>
 
-        <section aria-labelledby="triage-single" className={styles.section}>
+        <section aria-labelledby="triage-single" data-notice="triage-single" className={styles.section}>
           <h2 id="triage-single" tabIndex={-1} className={`${styles.sectionTitle} ${styles.focus}`}>
             Read one by one
           </h2>
@@ -327,7 +329,7 @@ export function ApprovalTriageScreen() {
           )}
         </section>
 
-        <section aria-labelledby="triage-shared" className={styles.section}>
+        <section aria-labelledby="triage-shared" data-notice="triage-shared" className={styles.section}>
           <h2 id="triage-shared" tabIndex={-1} className={`${styles.sectionTitle} ${styles.focus}`}>
             One yes per decision
           </h2>
@@ -374,7 +376,7 @@ export function ApprovalTriageScreen() {
 function QueueProgress({ tallies, state }: { tallies: readonly RiskTally[]; state: QueueState }) {
   const done = decidedRuns(RUNS, state).length;
   return (
-    <div className={styles.progress}>
+    <div className={styles.progress} data-notice="triage-progress">
       <div className={styles.progressHead}>
         <p className={styles.progressLine}>{progressLine(RUNS, state)}</p>
       </div>

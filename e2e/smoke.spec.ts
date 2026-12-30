@@ -92,6 +92,33 @@ for (const route of routes) {
   });
 }
 
+test("what to notice opens a note, highlights the target, and Escape closes it", async ({
+  page,
+}) => {
+  await page.goto("/experiments/translation-trust");
+  const toggle = page.getByRole("button", { name: "What to notice" });
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+
+  const dots = page.locator(".notice-dot");
+  await expect(dots).toHaveCount(4);
+
+  await dots.first().focus();
+  await expect(dots.first()).toBeFocused();
+  await page.keyboard.press("Enter");
+
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText("The rewrite is the page");
+  await expect(page.locator("[data-notice='translation-marks']")).toHaveClass(/notice-highlight/);
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator(".notice-highlight")).toHaveCount(0);
+  await expect(dots.first()).toBeFocused();
+});
+
 async function assertNotNextErrorPage(page: Page, route: string): Promise<void> {
   const htmlId = await page.locator("html").getAttribute("id");
   expect(htmlId, `${route} rendered a Next.js error page`).not.toBe("__next_error__");

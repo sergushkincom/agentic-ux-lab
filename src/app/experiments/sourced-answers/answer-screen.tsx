@@ -77,7 +77,7 @@ export function AnswerScreen() {
           is called.
         </p>
 
-        <section aria-labelledby="ask-heading" className="flex flex-col gap-2">
+        <section aria-labelledby="ask-heading" data-notice="sourced-ask" className="flex flex-col gap-2">
           <h2 id="ask-heading" className="text-sm font-medium">
             Ask
           </h2>
@@ -113,7 +113,7 @@ export function AnswerScreen() {
             <>
               <Key answer={answer} />
 
-              <ol className="mt-4 flex flex-col gap-3">
+              <ol className="mt-4 flex flex-col gap-3" data-notice="sourced-marks">
                 {shown.map((sentence) => (
                   <SentenceRow
                     key={sentence.id}
@@ -156,7 +156,7 @@ export function AnswerScreen() {
           ))}
         </section>
 
-        <section aria-labelledby="unsure-heading" className={card}>
+        <section aria-labelledby="unsure-heading" data-notice="sourced-unsure" className={card}>
           <h2 id="unsure-heading" className="text-sm font-medium">
             Before you act on this
           </h2>
@@ -224,7 +224,11 @@ function SentenceRow({
   const guess = sentence.grounding === "none";
 
   return (
-    <li data-grounding={sentence.grounding} className={`pl-3 ${EDGE[sentence.grounding]}`}>
+    <li
+      data-grounding={sentence.grounding}
+      data-notice={sentence.grounding === "combined" ? "sourced-combined" : undefined}
+      className={`pl-3 ${EDGE[sentence.grounding]}`}
+    >
       <button
         ref={buttonRef}
         type="button"

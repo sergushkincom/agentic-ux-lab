@@ -96,13 +96,16 @@ export function DraftScreen() {
           would read. Nothing is sent until you say so, and a send here does not leave.
         </p>
 
-        <ChangeSummary segments={stillOpen} />
+        <div data-notice="translation-count">
+          <ChangeSummary segments={stillOpen} />
+        </div>
 
         <article className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="text-sm font-medium">What they would read</h2>
             <button
               type="button"
+              data-notice="translation-original"
               aria-pressed={showOriginal}
               aria-controls={`${baseId}-original`}
               onClick={() => setShowOriginal((value) => !value)}
@@ -112,7 +115,7 @@ export function DraftScreen() {
             </button>
           </div>
 
-          <p className="mt-4 text-lg leading-relaxed">
+          <p className="mt-4 text-lg leading-relaxed" data-notice="translation-marks">
             {SEGMENTS.map((segment, index) => (
               <span key={segment.id}>
                 {index > 0 ? " " : null}
@@ -158,6 +161,7 @@ export function DraftScreen() {
           <div className="flex flex-col gap-2">
             <button
               type="button"
+              data-notice="translation-send"
               onClick={() => setReceipt(simulateSend(outgoing).text)}
               className={`w-full rounded-full bg-[var(--fg)] px-4 py-2.5 text-sm font-medium text-[var(--bg)] sm:w-auto ${focus}`}
             >
