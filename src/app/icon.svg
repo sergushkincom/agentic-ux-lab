@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- A flask in the lab's accent blue (--accent in tokens.css). -->
+  <!-- A flask in the lab's accent blue (the accent token in tokens.css). -->
   <style>
     .f { fill: #0066cc; } .s { stroke: #0066cc; }
     @media (prefers-color-scheme: dark) { .f { fill: #4da3ff; } .s { stroke: #4da3ff; } }
