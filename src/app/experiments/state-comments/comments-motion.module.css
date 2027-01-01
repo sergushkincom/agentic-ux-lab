@@ -563,7 +563,7 @@
   margin-top: 6px;
   padding: 3px 8px 3px 6px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--fg) 6%, var(--surface));
+  background: color-mix(in srgb, var(--fg) 4%, var(--surface));
   color: var(--fg-muted);
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 11px;

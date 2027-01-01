@@ -4,7 +4,8 @@
  */
 export function RingsExplain() {
   return (
-    <aside className="rings-explain" aria-labelledby="rings-explain-title">
+    // On a short screen this column scrolls, so it takes focus for the arrow keys.
+    <aside className="rings-explain" aria-labelledby="rings-explain-title" tabIndex={0}>
       <p className="rings-explain__kicker">02 · Usage widget</p>
       <h2 id="rings-explain-title" className="rings-explain__title">
         What the three rings show
