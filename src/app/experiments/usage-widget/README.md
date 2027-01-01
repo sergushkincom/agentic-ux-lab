@@ -96,9 +96,7 @@ npm run dev
 
 Right-click the widget to switch size and scenario.
 
-Drop any wallpaper into `public/wallpaper/desktop.jpg` to use it as the background —
-that folder is gitignored, and the prototype falls back to a generated CSS wallpaper
-when no file is present.
+The desktop behind the widget is drawn in CSS. No image file is loaded.
 
 Built in my own time. Fake data throughout, no production code and nothing
 proprietary — just enough to feel the interaction.
