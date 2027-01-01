@@ -44,9 +44,9 @@
 
 /* ── Usage widget desktop (dark only, by design) ── */
 :root {
-  --menubar-bg: rgba(22, 22, 24, 0.72);
-  --menubar-text: rgba(245, 245, 247, 0.92);
-  --menubar-border: rgba(255, 255, 255, 0.08);
+  --menubar-bg: #eceef1;
+  --menubar-text: #1d1d1f;
+  --menubar-border: rgba(0, 0, 0, 0.08);
 
   --widget-shadow-lift: 0 20px 48px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.35);
 

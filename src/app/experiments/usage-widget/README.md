@@ -96,7 +96,8 @@ npm run dev
 
 Right-click the widget to switch size and scenario.
 
-The desktop behind the widget is drawn in CSS. No image file is loaded.
+The desktop is a flat CSS scene with two quiet windows. The caption beside the
+widget says what the three rings show. There is no photo wallpaper.
 
 Built in my own time. Fake data throughout, no production code and nothing
 proprietary — just enough to feel the interaction.

@@ -26,7 +26,7 @@ export function ExperimentPreview({ slug }: { slug: string }) {
       );
     case "usage-widget":
       return (
-        <Stage ink>
+        <Stage>
           <UsageWidget />
         </Stage>
       );
@@ -224,106 +224,87 @@ function WorkflowCanvas() {
   );
 }
 
-const USAGE_ROWS = [
-  { name: "Opus", status: "18m early", tone: "#FF9F0A", used: 0.73, meta: "5h 73%" },
-  { name: "Sonnet", status: "3h 4m left", tone: "#34C759", used: 0.21, meta: "5h 21%" },
-  { name: "Haiku", status: "1h 36m left", tone: "#34C759", used: 0.52, meta: "5h 52%" },
+const USAGE_RINGS = [
+  { name: "Opus 5", status: "18m early", tone: "#FF9F0A", used: 0.73, pct: "73%" },
+  { name: "Sonnet 5", status: "43m left", tone: "#34C759", used: 0.34, pct: "34%" },
+  { name: "Haiku 4.5", status: "1h 36m left", tone: "#34C759", used: 0.52, pct: "52%" },
 ] as const;
 
-const USAGE_SPARK = [
-  0.12, 0.15, 0.18, 0.22, 0.28, 0.35, 0.42, 0.48, 0.55, 0.58, 0.62, 0.65, 0.68, 0.7, 0.71,
-  0.72, 0.73, 0.73, 0.74, 0.74, 0.73, 0.73, 0.73, 0.73,
-];
-
 function UsageWidget() {
-  const chart = chartPoints(USAGE_SPARK, 108, 534, 248, 286);
-  const fill = `${chart} 534,286 108,286`;
-
   return (
     <Frame id="usage-widget">
-      <defs>
-        <filter id="usage-blur" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="32" />
-        </filter>
-        <filter id="usage-shadow" x="-30%" y="-30%" width="160%" height="180%">
-          <feDropShadow dx="0" dy="16" stdDeviation="14" floodColor="#000000" floodOpacity="0.38" />
-        </filter>
-      </defs>
-      <rect width="640" height="400" fill="#08090c" />
-      <g filter="url(#usage-blur)">
-        <circle cx="110" cy="60" r="120" fill="#1e3a8a" opacity="0.7" />
-        <circle cx="540" cy="48" r="100" fill="#0e7490" opacity="0.55" />
-        <circle cx="300" cy="390" r="140" fill="#6d28d9" opacity="0.45" />
-        <circle cx="590" cy="340" r="70" fill="#b45309" opacity="0.4" />
-      </g>
+      <rect width="640" height="400" fill="#c5c9ce" />
+      <rect width="640" height="28" fill="#eceef1" />
+      <circle cx="18" cy="14" r="4.5" fill="#1d1d1f" />
+      <text x="30" y="18" fill="#1d1d1f" fontSize="11" fontWeight="620">
+        Desktop
+      </text>
+      <text x="622" y="18" fill="#1d1d1f" fontSize="11" fontWeight="500" textAnchor="end">
+        5:20 PM
+      </text>
 
-      <g filter="url(#usage-shadow)">
-        <rect x="72" y="22" width="496" height="356" rx="26" fill="rgba(32,32,36,0.86)" stroke="rgba(255,255,255,0.12)" />
-      </g>
+      <rect x="28" y="52" width="168" height="118" rx="8" fill="#f7f7f8" stroke="rgba(0,0,0,0.1)" />
+      <rect x="28" y="52" width="168" height="22" rx="8" fill="#ececee" />
+      <rect x="28" y="66" width="168" height="8" fill="#ececee" />
+      <circle cx="42" cy="63" r="3.2" fill="#c5c7cb" />
+      <circle cx="52" cy="63" r="3.2" fill="#c5c7cb" />
+      <circle cx="62" cy="63" r="3.2" fill="#c5c7cb" />
+      <text x="74" y="67" fill="#3a3a3c" fontSize="10" fontWeight="500">
+        Notes
+      </text>
+      <rect x="42" y="88" width="72" height="7" rx="3.5" fill="#c5c8cc" />
+      <rect x="42" y="104" width="128" height="6" rx="3" fill="#d8dadd" />
+      <rect x="42" y="118" width="104" height="6" rx="3" fill="#d8dadd" />
+      <rect x="42" y="132" width="80" height="6" rx="3" fill="#d8dadd" />
 
-      {USAGE_ROWS.map((row, index) => {
-        const cy = 64 + index * 58;
+      <rect x="448" y="248" width="164" height="124" rx="8" fill="#f7f7f8" stroke="rgba(0,0,0,0.1)" />
+      <rect x="448" y="248" width="164" height="22" rx="8" fill="#ececee" />
+      <rect x="448" y="262" width="164" height="8" fill="#ececee" />
+      <circle cx="462" cy="259" r="3.2" fill="#c5c7cb" />
+      <circle cx="472" cy="259" r="3.2" fill="#c5c7cb" />
+      <circle cx="482" cy="259" r="3.2" fill="#c5c7cb" />
+      <text x="494" y="263" fill="#3a3a3c" fontSize="10" fontWeight="500">
+        Mail
+      </text>
+      <rect x="448" y="278" width="164" height="28" fill="#f7f7f8" />
+      <rect x="460" y="286" width="70" height="6" rx="3" fill="#d8dadd" />
+      <rect x="460" y="296" width="108" height="5" rx="2.5" fill="#e4e6e8" />
+      <rect x="448" y="306" width="164" height="28" fill="#f7f7f8" />
+      <rect x="460" y="314" width="62" height="6" rx="3" fill="#d8dadd" />
+      <rect x="460" y="324" width="96" height="5" rx="2.5" fill="#e4e6e8" />
+
+      <rect x="118" y="86" width="404" height="228" rx="22" fill="#1c1c1e" />
+      {USAGE_RINGS.map((ring, index) => {
+        const cx = 176 + index * 144;
         return (
-          <g key={row.name}>
-            <MiniRing cx={118} cy={cy} used={row.used} color={row.tone} />
-            <text x="150" y={cy - 10} fill="rgba(255,255,255,0.92)" fontSize="16" fontWeight="560">
-              {row.name}
+          <g key={ring.name}>
+            <MiniRing cx={cx} cy={148} used={ring.used} color={ring.tone} />
+            <text x={cx} y="196" fill="rgba(255,255,255,0.52)" fontSize="12" textAnchor="middle">
+              {ring.pct}
             </text>
-            <text x="150" y={cy + 12} fill={row.tone} fontSize="14" fontWeight="500">
-              {row.status}
+            <text x={cx} y="216" fill="rgba(255,255,255,0.92)" fontSize="14" fontWeight="560" textAnchor="middle">
+              {ring.name}
             </text>
-            <text
-              x="540"
-              y={cy - 2}
-              fill="rgba(255,255,255,0.42)"
-              fontSize="12"
-              textAnchor="end"
-            >
-              {row.meta}
+            <text x={cx} y="236" fill={ring.tone} fontSize="13" fontWeight="500" textAnchor="middle">
+              {ring.status}
             </text>
-            {index < USAGE_ROWS.length - 1 ? (
-              <line
-                x1="108"
-                x2="540"
-                y1={cy + 30}
-                y2={cy + 30}
-                stroke="rgba(255,255,255,0.1)"
-              />
-            ) : null}
           </g>
         );
       })}
 
-      <text x="108" y="232" fill="rgba(255,255,255,0.42)" fontSize="12">
-        Last 24 hours
-      </text>
-      <polygon points={fill} fill="#FF9F0A" opacity="0.18" />
-      <polyline
-        points={chart}
-        fill="none"
-        stroke="#FF9F0A"
-        strokeWidth="2"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      />
-
-      <text x="108" y="316" fill="rgba(255,255,255,0.45)" fontSize="12">
+      <text x="142" y="286" fill="rgba(255,255,255,0.45)" fontSize="12">
         Effort
       </text>
-      <rect x="392" y="298" width="148" height="26" rx="8" fill="rgba(255,255,255,0.08)" />
-      <text x="416" y="315" fill="rgba(255,255,255,0.7)" fontSize="12" textAnchor="middle">
+      <rect x="318" y="270" width="180" height="26" rx="8" fill="rgba(255,255,255,0.08)" />
+      <text x="348" y="287" fill="rgba(255,255,255,0.7)" fontSize="12" textAnchor="middle">
         Low
       </text>
-      <text x="458" y="315" fill="rgba(255,255,255,0.7)" fontSize="12" textAnchor="middle">
+      <rect x="372" y="273" width="68" height="20" rx="6" fill="rgba(255,255,255,0.2)" />
+      <text x="406" y="287" fill="rgba(255,255,255,0.95)" fontSize="12" textAnchor="middle">
         Medium
       </text>
-      <rect x="492" y="301" width="44" height="20" rx="6" fill="rgba(255,255,255,0.2)" />
-      <text x="514" y="315" fill="rgba(255,255,255,0.95)" fontSize="12" textAnchor="middle">
+      <text x="468" y="287" fill="rgba(255,255,255,0.7)" fontSize="12" textAnchor="middle">
         High
-      </text>
-
-      <text x="108" y="350" fill="rgba(255,255,255,0.45)" fontSize="13">
-        Medium effort would last past the reset.
       </text>
     </Frame>
   );
@@ -356,16 +337,6 @@ function MiniRing({ cx, cy, used, color }: { cx: number; cy: number; used: numbe
       </g>
     </g>
   );
-}
-
-function chartPoints(data: readonly number[], x0: number, x1: number, yTop: number, yBottom: number): string {
-  return data
-    .map((value, index) => {
-      const x = x0 + (index / (data.length - 1)) * (x1 - x0);
-      const y = yBottom - value * (yBottom - yTop);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(" ");
 }
 
 function TranslationTrust() {
