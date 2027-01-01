@@ -42,7 +42,7 @@ npm run check:registry # internal vs external lookup and href
 npm run check:translation # rewrite, restore, correct, simulated send
 npm test           # usage-widget formatting and limit-simulation unit tests
 npm run build      # production build (also type-checks and lints)
-npm run lint       # next lint (next/core-web-vitals + next/typescript)
+npm run lint       # eslint (next/core-web-vitals + next/typescript)
 npm run test:smoke # Playwright smoke of / and internal experiment routes (after build)
 ```
 
@@ -56,7 +56,7 @@ pull request if middleware, `force-dynamic`, or image optimization appears.
 the pure simulation step, the draft-review rules, the absence-coverage plan and Monday report, the sourced-answers grounding rules, the silent-approvals grouping, the agent-hud strip, and the approval-triage rules. Also verify UI changes by running the dev server; right-click
 the widget to switch size (small/medium/large) and scenario.
 
-Stack: Next.js 15 (App Router), React 19, TypeScript (strict), Tailwind CSS v4 via
+Stack: Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS v4 via
 `@tailwindcss/postcss`. Path alias `@/*` → `src/*`. Hosted on Cloudflare Pages
 as a static export (`output: 'export'`, build `npm run build`, output `out`) at
 https://lab.sergushkin.dev. No server runtime and no Pages Functions.
