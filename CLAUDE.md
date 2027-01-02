@@ -126,8 +126,3 @@ From the experiment README — these are intentional:
 - The widget is dark mode only (`.desktop-stage` forces `color-scheme: dark`); animation respects `useReducedMotion` (used by `useTweenedValue`,
   `useDraggable`, `ModelRing`).
 
-## Known discrepancy
-
-The usage-widget README says a wallpaper dropped at `public/wallpaper/desktop.jpg`
-(gitignored) is used as the background, but `components/desktop/wallpaper.tsx` is currently
-CSS-only and does not load any image.

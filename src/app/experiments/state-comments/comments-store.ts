@@ -62,8 +62,17 @@ function parseComment(input: unknown): PrototypeComment | null {
   return { id, text, state, resolved, createdAt };
 }
 
-export function readStoredComments(storage: Storage): PrototypeComment[] | null {
-  const raw = storage.getItem(COMMENTS_STORAGE_KEY);
+/** A browser that blocks site data throws on `localStorage`. Comments then last until the page closes. */
+export function browserStorage(): Storage | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+export function readStoredComments(storage: Storage | null): PrototypeComment[] | null {
+  const raw = storage?.getItem(COMMENTS_STORAGE_KEY);
   if (!raw) {
     return null;
   }
@@ -84,6 +93,10 @@ export function readStoredComments(storage: Storage): PrototypeComment[] | null 
   }
 }
 
-export function writeStoredComments(storage: Storage, comments: PrototypeComment[]): void {
-  storage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(comments));
+export function writeStoredComments(storage: Storage | null, comments: PrototypeComment[]): void {
+  try {
+    storage?.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(comments));
+  } catch {
+    // Storage is full: the comments on screen stay.
+  }
 }

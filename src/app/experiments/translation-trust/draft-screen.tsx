@@ -104,7 +104,7 @@ export function DraftScreen() {
             <button
               type="button"
               aria-pressed={showOriginal}
-              aria-controls={`${baseId}-original`}
+              aria-controls={showOriginal ? `${baseId}-original` : undefined}
               onClick={() => setShowOriginal((value) => !value)}
               className={`text-sm text-[var(--accent)] ${focus}`}
             >

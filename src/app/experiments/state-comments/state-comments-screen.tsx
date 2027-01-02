@@ -13,6 +13,7 @@ import {
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import {
   SEEDED_COMMENTS,
+  browserStorage,
   readStoredComments,
   writeStoredComments,
   type PrototypeComment,
@@ -129,14 +130,14 @@ export function StateCommentsScreen() {
   }, [prototypeState, urlStateReady]);
 
   useEffect(() => {
-    const stored = readStoredComments(window.localStorage);
+    const stored = readStoredComments(browserStorage());
     if (stored) setComments(stored);
     setCommentsStoreReady(true);
   }, []);
 
   useEffect(() => {
     if (!commentsStoreReady) return;
-    writeStoredComments(window.localStorage, comments);
+    writeStoredComments(browserStorage(), comments);
   }, [comments, commentsStoreReady]);
 
   useEffect(() => {
