@@ -114,6 +114,70 @@ test("reduced motion keeps the slips still", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("the same flows as a queue: the problem, read-only, before the desk", async ({ page }) => {
+  await page.goto("/experiments/silent-approvals");
+  const queue = page.getByRole("region", { name: "The same flows, as a queue" });
+  await expect(
+    queue.getByText(
+      "As a queue, this is 40 identical confirms. 4 of them should not share a yes. The first of those is 27th in line, after 26 yeses.",
+    ),
+  ).toBeVisible();
+
+  const drawer = page.locator("[data-drawer='queue']");
+  await expect(drawer).toHaveAttribute("data-open", "false");
+  await expect.poll(() => drawerHeight(drawer)).toBe(0);
+
+  const toggle = queue.getByRole("button", { name: "Show the 40 as they arrived" });
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(drawer).toHaveAttribute("data-open", "true");
+  await expect(queue.getByRole("button", { name: "Hide the queue" })).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+
+  const list = queue.getByRole("list", { name: "Waiting flows in arrival order" });
+  await expect(list.getByRole("listitem")).toHaveCount(40);
+  await expect(list.getByRole("listitem").first()).toContainText(
+    "File the morning tally under the reading room",
+  );
+  // Read-only: the only control in this region is the toggle.
+  await expect(queue.getByRole("button")).toHaveCount(1);
+
+  const digest = queue.getByRole("list", { name: "A yes on every card, in this order, would mean" });
+  await expect(digest.getByRole("listitem")).toHaveCount(7);
+  await expect(digest.getByText("10 payments, $334 together")).toBeVisible();
+  await expect(
+    digest.getByText("Turn on automatic late fees (39th in line).", { exact: false }),
+  ).toBeVisible();
+
+  // Escape closes the queue and returns focus to its toggle, leaving the desk alone.
+  await list.focus();
+  await page.keyboard.press("Escape");
+  await expect(drawer).toHaveAttribute("data-open", "false");
+  await expect(queue.getByRole("button", { name: "Show the 40 as they arrived" })).toBeFocused();
+  await expect(page.getByText("40 waiting. 36 share 3 decisions. 4 set aside.")).toBeVisible();
+});
+
+test("at 390 px the queue and desk fit without sideways scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/experiments/silent-approvals");
+  const drawer = page.locator("[data-drawer='queue']");
+  expect(await drawer.evaluate((el) => getComputedStyle(el).transitionDuration)).toBe("0s");
+  await page.getByRole("button", { name: "Show the 40 as they arrived" }).click();
+  await expect(drawer).toHaveAttribute("data-open", "true");
+  const overflow = await page.evaluate(() => {
+    const scroller = document.querySelector("main") ?? document.documentElement;
+    return [
+      document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      scroller.scrollWidth - scroller.clientWidth,
+    ];
+  });
+  expect(overflow[0]).toBeLessThanOrEqual(0);
+  expect(overflow[1]).toBeLessThanOrEqual(0);
+});
+
 function drawerHeight(drawer: Locator) {
   return drawer.evaluate((el) => el.getBoundingClientRect().height);
 }
