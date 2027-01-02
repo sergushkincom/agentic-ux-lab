@@ -22,7 +22,7 @@ function Gap({ h }: { h: number }) {
   return <div style={{ height: h, flexShrink: 0 }} aria-hidden="true" />;
 }
 
-function MediumColumn({ model }: { model: Model }) {
+function MediumColumn({ model, notice }: { model: Model; notice?: boolean }) {
   const binding = getBindingWindow(model);
   const used = getWindow(model, binding).used;
   const { state, minutes } = bindingCompactParams(model);
@@ -33,11 +33,20 @@ function MediumColumn({ model }: { model: Model }) {
     <div className="flex flex-col items-center" style={{ minWidth: 0 }}>
       <ModelRing model={model} diameter={RING} bindingOnly />
       <Gap h={6} />
-      <span className="widget-percentage leading-none">{formatPercent(used)}</span>
+      <span
+        className="widget-percentage leading-none"
+        data-notice={notice ? "usage-percent" : undefined}
+      >
+        {formatPercent(used)}
+      </span>
       <Gap h={4} />
       <span className="widget-model-name leading-none">{model.name}</span>
       <Gap h={4} />
-      <p className="widget-status-line m-0 leading-none" style={{ color: statusColor }}>
+      <p
+        className="widget-status-line m-0 leading-none"
+        data-notice={notice ? "usage-time" : undefined}
+        style={{ color: statusColor }}
+      >
         {status}
       </p>
     </div>
@@ -57,8 +66,8 @@ export function WidgetMedium({ models, effort, onEffortChange }: WidgetMediumPro
           alignContent: "start",
         }}
       >
-        {models.map((model) => (
-          <MediumColumn key={model.id} model={model} />
+        {models.map((model, index) => (
+          <MediumColumn key={model.id} model={model} notice={index === 0} />
         ))}
       </div>
       <Gap h={EFFORT_CLEARANCE} />

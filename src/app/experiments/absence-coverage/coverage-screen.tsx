@@ -55,6 +55,7 @@ export function CoverageScreen() {
         <div
           role="group"
           aria-label="Which day"
+          data-notice="absence-days"
           className="grid grid-cols-2 gap-1 rounded-full border border-[var(--border)] bg-[var(--surface-strong)] p-1 text-sm"
         >
           <DayButton
@@ -138,7 +139,7 @@ function Friday({
         Before you leave
       </h2>
 
-      <fieldset className={card}>
+      <fieldset className={card} data-notice="absence-may">
         <legend className="float-left mb-3 w-full text-sm font-medium">What it may do</legend>
         <ul className="clear-both flex flex-col gap-3">
           {CAPABILITIES.map((capability) => (
@@ -207,7 +208,7 @@ function Friday({
           </div>
         </fieldset>
 
-        <p className="mt-4 border-t border-[var(--border)] pt-4 text-sm leading-relaxed">
+        <p className="mt-4 border-t border-[var(--border)] pt-4 text-sm leading-relaxed" data-notice="absence-rule">
           <span className="font-medium">Not a setting.</span>{" "}
           <span className="text-[var(--fg-muted)]">{FIXED_RULE}</span>
         </p>
@@ -277,7 +278,7 @@ function Monday({
         </p>
       </div>
 
-      <section className="flex flex-col gap-3" aria-labelledby="waiting-title">
+      <section className="flex flex-col gap-3" aria-labelledby="waiting-title" data-notice="absence-waiting">
         <h3 id="waiting-title" className="text-sm font-medium">
           Waiting for you
           <Count value={report.waiting.length} />

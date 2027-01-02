@@ -252,6 +252,7 @@ function LargeFace({
               )}
               <div
                 className="flex items-start"
+                data-notice={index === 0 ? "usage-time" : undefined}
                 style={{
                   gap: 16,
                   paddingTop: 12,
@@ -261,7 +262,7 @@ function LargeFace({
                 }}
               >
                 <ModelRing model={m} diameter={LARGE_RING} bindingOnly />
-                <WidgetLargeRow model={m} />
+                <WidgetLargeRow model={m} notice={index === 0} />
               </div>
             </div>
           );
@@ -280,7 +281,9 @@ function LargeFace({
       {advisory && (
         <>
           <Spacer h={8} />
-          <p className="widget-advisory m-0 shrink-0 text-center">{advisory}</p>
+          <p className="widget-advisory m-0 shrink-0 text-center" data-notice="usage-advisory">
+            {advisory}
+          </p>
         </>
       )}
     </div>

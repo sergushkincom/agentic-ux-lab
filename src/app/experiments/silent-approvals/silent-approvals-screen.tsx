@@ -168,7 +168,7 @@ export function SilentApprovalsScreen() {
         </p>
 
         <div className={styles.layout}>
-          <section aria-labelledby={groupsHeading} className={styles.decisions}>
+          <section aria-labelledby={groupsHeading} data-notice="silent-groups" className={styles.decisions}>
             <h2 id={groupsHeading} className={styles.sectionTitle}>
               One decision for each consequence
             </h2>
@@ -199,7 +199,7 @@ export function SilentApprovalsScreen() {
             )}
           </section>
 
-          <section aria-labelledby={asideHeading} className={styles.aside}>
+          <section aria-labelledby={asideHeading} data-notice="silent-aside" className={styles.aside}>
             <h2 id={asideHeading} className={styles.sectionTitle}>
               Set aside
             </h2>
@@ -269,13 +269,16 @@ function GroupBand({
           <span aria-hidden="true">{count}</span>
         </p>
       </div>
-      <PaperStack count={count} name={consequence} />
+      <div data-notice={consequence === "told" ? "silent-slips" : undefined}>
+        <PaperStack count={count} name={consequence} />
+      </div>
       <p className={styles.blurb}>{groupBlurb(consequence, members, verdict != null)}</p>
       {waiting ? (
         <div className={styles.actions}>
           <button
             type="button"
             id={approveButtonId(consequence)}
+            data-notice={consequence === "told" ? "silent-approve" : undefined}
             aria-label={approveName(consequence, count)}
             onClick={onApprove}
             className={`${styles.primary} ${styles.focus}`}
