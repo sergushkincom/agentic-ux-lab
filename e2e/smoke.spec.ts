@@ -73,6 +73,7 @@ for (const route of routes) {
     if (experiment) {
       await expect(page.getByText(experiment.title).first()).toBeVisible();
       await expect(page.locator(".home-backdrop")).toHaveCount(0);
+      await expectAdjacentExperimentLinks(page, experiment.slug);
     } else {
       await expect(page.getByRole("heading", { level: 1, name: "Agentic UX Lab" })).toBeVisible();
       await expect(page.locator(".home-backdrop")).toBeVisible();
@@ -90,6 +91,32 @@ for (const route of routes) {
     await assertNotNextErrorPage(page, route);
     expect(pageErrors, `${route} threw in the browser:\n${pageErrors.join("\n")}`).toEqual([]);
   });
+}
+
+async function expectAdjacentExperimentLinks(page: Page, slug: string): Promise<void> {
+  const internal = experiments.filter((entry) => !entry.href);
+  const index = internal.findIndex((entry) => entry.slug === slug);
+  const previous = index > 0 ? internal[index - 1] : undefined;
+  const next = index >= 0 && index < internal.length - 1 ? internal[index + 1] : undefined;
+  const nav = page.getByRole("navigation", { name: "Adjacent experiments" });
+
+  await expect(nav).toBeVisible();
+
+  if (previous) {
+    const link = nav.getByRole("link", { name: `Previous: ${previous.title}` });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", experimentHref(previous));
+  } else {
+    await expect(nav.getByRole("link", { name: /^Previous:/ })).toHaveCount(0);
+  }
+
+  if (next) {
+    const link = nav.getByRole("link", { name: `Next: ${next.title}` });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", experimentHref(next));
+  } else {
+    await expect(nav.getByRole("link", { name: /^Next:/ })).toHaveCount(0);
+  }
 }
 
 async function assertNotNextErrorPage(page: Page, route: string): Promise<void> {

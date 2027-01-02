@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
-import { experimentHref, experiments, getExperiment } from "../src/lib/experiments.ts";
+import {
+  experimentHref,
+  experiments,
+  getAdjacentExperiments,
+  getExperiment,
+} from "../src/lib/experiments.ts";
 
 const externalSlugs = [
   "workflow-canvas",
@@ -57,5 +62,11 @@ assert.deepEqual(
     "approval-triage",
   ],
 );
+
+assert.equal(getAdjacentExperiments("usage-widget").previous, undefined);
+assert.equal(getAdjacentExperiments("usage-widget").next?.slug, "translation-trust");
+assert.equal(getAdjacentExperiments("approval-triage").previous?.slug, "agent-hud");
+assert.equal(getAdjacentExperiments("approval-triage").next, undefined);
+assert.deepEqual(getAdjacentExperiments("workflow-canvas"), {});
 
 console.log("registry checks passed");

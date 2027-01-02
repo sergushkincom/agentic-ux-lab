@@ -112,6 +112,23 @@ export function getExperiment(slug: string): Experiment | undefined {
   return experiments.find((experiment) => experiment.slug === slug && !experiment.href);
 }
 
+/**
+ * Neighbours among routes in this app, in registry order.
+ * External rows are skipped: they are not pages of this lab, and they have no header.
+ */
+export function getAdjacentExperiments(slug: string): {
+  previous?: Experiment;
+  next?: Experiment;
+} {
+  const internal = experiments.filter((experiment) => !experiment.href);
+  const index = internal.findIndex((experiment) => experiment.slug === slug);
+  if (index < 0) return {};
+  return {
+    previous: index > 0 ? internal[index - 1] : undefined,
+    next: index < internal.length - 1 ? internal[index + 1] : undefined,
+  };
+}
+
 /** The external URL when set, otherwise the internal route. */
 export function experimentHref(experiment: Experiment): string {
   return experiment.href ?? `/experiments/${experiment.slug}`;
